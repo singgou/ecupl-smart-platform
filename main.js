@@ -6,10 +6,160 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
   /* =========================================================
-     1. 导航顶部进度细线 + 展开二级菜单（无任何滚轮劫持，原生丝滑）
+     1. 北大/清华式独立板块分屏切换引擎
+        - 第一屏还原 v1 开屏效果：下滑第 1 下，圆角校园图展开为全屏；
+        - 再下滑 1 下，直接切换到下一个独立板块（绝不一滑到底，也绝不卡在某板块滑四下）
+     ========================================================= */
+  const screens = $$('.screen');
+  const chapterDots = $$('.chapter-dot');
+  const hero = $('#sec-hero');
+  const progressBar = $('#scrollProgress');
+  let curScreen = 0;
+  let heroExpanded = false;
+  let pageLock = false;
+  let tlTimer = 0;
+
+  /* 板块 05（百年校园）顶部横线从左到右依次展开动画 */
+  const tlFill = $('#tlLineFill');
+  const tlNodes = $$('#timelineNodes .tl-node');
+  const runTimelineSequence = () => {
+    if (!tlFill || !tlNodes.length) return;
+    if (isExport) {
+      tlFill.style.width = '100%';
+      tlNodes.forEach((n) => n.classList.add('is-lit'));
+      return;
+    }
+    clearInterval(tlTimer);
+    tlNodes.forEach((n, i) => n.classList.toggle('is-lit', i === 0));
+    tlFill.style.transition = 'none';
+    tlFill.style.width = '4%';
+    void tlFill.offsetWidth;
+    tlFill.style.transition = 'width .55s cubic-bezier(.16, 1, .3, 1)';
+
+    let step = 0;
+    const widths = ['12%', '38%', '68%', '100%'];
+    tlFill.style.width = widths[0];
+    tlTimer = setInterval(() => {
+      step++;
+      if (step < tlNodes.length) {
+        tlFill.style.width = widths[step];
+        tlNodes[step].classList.add('is-lit');
+      } else {
+        clearInterval(tlTimer);
+      }
+    }, 460);
+  };
+
+  /* 鼠标悬停时间轴节点时，横线精准停在对应位置 */
+  tlNodes.forEach((node, idx) => {
+    const widths = ['12%', '38%', '68%', '100%'];
+    node.addEventListener('mouseenter', () => {
+      clearInterval(tlTimer);
+      if (tlFill) tlFill.style.width = widths[idx];
+      tlNodes.forEach((n, i) => n.classList.toggle('is-lit', i <= idx));
+    });
+  });
+  $('#timelineWrap')?.addEventListener('mouseleave', () => {
+    if (tlFill) tlFill.style.width = '100%';
+    tlNodes.forEach((n) => n.classList.add('is-lit'));
+  });
+
+  const setActiveScreen = (idx, scroll = true) => {
+    curScreen = clamp(idx, 0, screens.length - 1);
+    screens.forEach((sec, i) => sec.classList.toggle('is-current', i === curScreen));
+    chapterDots.forEach((dot, i) => dot.classList.toggle('is-active', i === curScreen));
+    if (progressBar && !isExport) {
+      progressBar.style.setProperty('--sp', (curScreen / Math.max(1, screens.length - 1)).toFixed(4));
+    }
+    if (curScreen === 4) runTimelineSequence();
+    if (scroll && screens[curScreen]) {
+      pageLock = true;
+      screens[curScreen].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => { pageLock = false; }, 740);
+    }
+  };
+
+  const setHeroExpanded = (expanded) => {
+    heroExpanded = expanded;
+    hero?.classList.toggle('is-expanded', expanded);
+    pageLock = true;
+    setTimeout(() => { pageLock = false; }, 680);
+  };
+
+  if (!isExport && !reducedMotion) {
+    addEventListener('wheel', (e) => {
+      if (e.ctrlKey || document.body.classList.contains('modal-lock')) return;
+      if (e.target.closest('.sp-list')) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      if (pageLock || Math.abs(e.deltaY) < 8) return;
+
+      const dir = e.deltaY > 0 ? 1 : -1;
+      // 第一屏开屏两段式：卡片态 <-> 全屏展开态 -> 第二屏
+      if (curScreen === 0) {
+        if (dir > 0 && !heroExpanded) {
+          setHeroExpanded(true);
+          return;
+        }
+        if (dir < 0 && heroExpanded) {
+          setHeroExpanded(false);
+          return;
+        }
+      }
+      const next = clamp(curScreen + dir, 0, screens.length - 1);
+      if (next !== curScreen) {
+        if (next === 0) heroExpanded = true;
+        hero?.classList.toggle('is-expanded', heroExpanded);
+        setActiveScreen(next, true);
+      }
+    }, { passive: false });
+
+    addEventListener('keydown', (e) => {
+      if (document.body.classList.contains('modal-lock')) return;
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+      if (e.key === 'PageDown' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (pageLock) return;
+        if (curScreen === 0 && !heroExpanded) { setHeroExpanded(true); return; }
+        setActiveScreen(curScreen + 1, true);
+      } else if (e.key === 'PageUp' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (pageLock) return;
+        if (curScreen === 0 && heroExpanded) { setHeroExpanded(false); return; }
+        setActiveScreen(curScreen - 1, true);
+      }
+    });
+
+    // 若用户直接拖动浏览器右侧滚动条，自动同步当前独立章节状态
+    const screenIO = new IntersectionObserver((entries) => {
+      if (pageLock) return;
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
+          const idx = +(entry.target.dataset.screenIdx || 0);
+          setActiveScreen(idx, false);
+        }
+      });
+    }, { threshold: [0.45] });
+    screens.forEach((s) => screenIO.observe(s));
+  } else if (isExport) {
+    runTimelineSequence();
+  }
+
+  chapterDots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const idx = +dot.dataset.screen;
+      if (idx === 0) {
+        heroExpanded = false;
+        hero?.classList.remove('is-expanded');
+      }
+      setActiveScreen(idx, true);
+    });
+  });
+
+  /* =========================================================
+     2. 导航二级展开面板
      ========================================================= */
   const nav = $('#nav');
-  const progressBar = $('#scrollProgress');
   const megaPanes = $$('.mega__pane');
   const megaLinks = $$('.nav__links a[data-mega]');
   let megaTimer = 0;
@@ -44,7 +194,7 @@
   $$('#megaMenu a').forEach((a) => a.addEventListener('click', () => closeMega(0)));
 
   /* =========================================================
-     2. 首屏校园慢轮播（北大式画卷，鼠标移上即暂停）
+     3. 首屏校园慢轮播（鼠标移上暂停）
      ========================================================= */
   const heroMedia = $('#heroMedia');
   const heroSlides = $$('.hero__slide');
@@ -79,7 +229,7 @@
         heroCapZh.textContent = active.dataset.title || '';
         heroCapEn.textContent = active.dataset.en || '';
         heroCap.classList.remove('is-switching');
-      }, 170);
+      }, 160);
     }
   };
 
@@ -92,7 +242,7 @@
   if (!isExport && !reducedMotion) {
     setInterval(() => {
       const now = performance.now();
-      if (!heroPaused && !document.hidden && scrollY < innerHeight) {
+      if (!heroPaused && !document.hidden && curScreen === 0) {
         heroElapsed += now - heroLastT;
         if (heroElapsed >= 6000) setHeroSlide(heroIdx + 1);
       }
@@ -101,70 +251,37 @@
   }
 
   /* =========================================================
-     3. 理念陈述文字逐字点亮
+     4. 北大式四张竖卡 + 清华式四板块工作台 + 顶部横线展开联动
      ========================================================= */
-  const statementText = $('#statementText');
-  const wrapChars = (node) => {
-    [...node.childNodes].forEach((n) => {
-      if (n.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        [...n.textContent].forEach((c) => {
-          const s = document.createElement('span');
-          s.className = 'ch';
-          s.textContent = c;
-          frag.appendChild(s);
-        });
-        n.replaceWith(frag);
-      } else wrapChars(n);
-    });
-  };
-  if (statementText) wrapChars(statementText);
-  const chars = statementText ? $$('.ch', statementText) : [];
-
-  const updateStatementLight = () => {
-    if (isExport || !statementText) return;
-    const r = statementText.getBoundingClientRect();
-    const start = innerHeight * 0.88;
-    const end = innerHeight * 0.36;
-    const p = clamp((start - r.top) / (start - end + r.height * 0.5), 0, 1);
-    const n = Math.round(p * chars.length);
-    chars.forEach((c, i) => c.classList.toggle('lit', i < n));
-  };
-
-  /* =========================================================
-     4. 四大板块卡片 × 深度交互工作台（清华式四板块平等联动）
-     ========================================================= */
-  const bcards = $$('.bcard');
+  const pcards = $$('.pcard');
+  const pkuLineFill = $('#pkuLineFill');
   const wbTabs = $$('.wb-tab');
   const wbPanes = $$('.wb-pane');
-  const showcase = $('#showcase');
+  const wbLineFill = $('#wbLineFill');
+
+  const activateCard = (idx) => {
+    pcards.forEach((c, i) => c.classList.toggle('is-active', i === idx));
+    if (pkuLineFill) pkuLineFill.style.width = `${(idx + 1) * 25}%`;
+  };
 
   const activateWorkbench = (idx) => {
-    bcards.forEach((c, i) => c.classList.toggle('is-active', i === idx));
+    activateCard(idx);
     wbTabs.forEach((t, i) => {
       const on = i === idx;
       t.classList.toggle('is-active', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     wbPanes.forEach((p, i) => p.classList.toggle('is-active', i === idx));
+    if (wbLineFill) wbLineFill.style.width = `${(idx + 1) * 25}%`;
   };
 
-  const jumpToWorkbench = (idx, scroll = true) => {
-    activateWorkbench(idx);
-    if (scroll && showcase) {
-      const y = showcase.getBoundingClientRect().top + scrollY - 72;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
-  };
-
-  bcards.forEach((card, idx) => {
+  pcards.forEach((card, idx) => {
     card.addEventListener('mouseenter', () => activateWorkbench(idx));
-    card.addEventListener('click', () => jumpToWorkbench(idx, true));
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        jumpToWorkbench(idx, true);
-      }
+    card.addEventListener('focus', () => activateWorkbench(idx));
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('[data-go-module]')) return;
+      activateWorkbench(idx);
+      setActiveScreen(2, true);
     });
   });
 
@@ -178,11 +295,27 @@
     if (goMod && !e.target.closest('[data-open-search]')) {
       e.preventDefault();
       closeMega(0);
-      jumpToWorkbench(+goMod.dataset.goModule, true);
+      activateWorkbench(+goMod.dataset.goModule);
+      setActiveScreen(2, true);
+      return;
+    }
+    const gotoScr = e.target.closest('[data-goto-screen]');
+    if (gotoScr) {
+      e.preventDefault();
+      closeMega(0);
+      const sIdx = +gotoScr.dataset.gotoScreen;
+      if (gotoScr.dataset.pickCard !== undefined) {
+        activateWorkbench(+gotoScr.dataset.pickCard);
+      }
+      if (sIdx === 0) {
+        heroExpanded = false;
+        hero?.classList.remove('is-expanded');
+      }
+      setActiveScreen(sIdx, true);
     }
   });
 
-  /* 工作台侧栏胶囊按钮通用切换 */
+  /* 工作台侧栏胶囊切换 */
   $$('.wb-pane').forEach((pane) => {
     const btns = $$('.roles button', pane);
     btns.forEach((b) => b.addEventListener('click', () => {
@@ -191,55 +324,7 @@
   });
 
   /* =========================================================
-     5. 滚动进度与入场动画
-     ========================================================= */
-  let scrollTicking = false;
-  const onScrollFrame = () => {
-    if (scrollTicking) return;
-    scrollTicking = true;
-    requestAnimationFrame(() => {
-      const maxS = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-      if (progressBar && !isExport) {
-        progressBar.style.setProperty('--sp', clamp(scrollY / maxS, 0, 1).toFixed(4));
-      }
-      updateStatementLight();
-      scrollTicking = false;
-    });
-  };
-  addEventListener('scroll', onScrollFrame, { passive: true });
-  addEventListener('resize', onScrollFrame);
-  onScrollFrame();
-
-  const revealIO = new IntersectionObserver((es) => {
-    es.forEach((e) => {
-      if (e.isIntersecting) {
-        e.target.classList.add('is-in');
-        revealIO.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  $$('[data-reveal]').forEach((el) => revealIO.observe(el));
-
-  const fmt = (n) => n.toLocaleString('en-US');
-  const countIO = new IntersectionObserver((es) => {
-    es.forEach((e) => {
-      if (!e.isIntersecting) return;
-      countIO.unobserve(e.target);
-      if (isExport || reducedMotion) return;
-      const el = e.target, to = +el.dataset.count, t0 = performance.now(), dur = 1400;
-      const tick = (t) => {
-        const k = Math.min(1, (t - t0) / dur);
-        const ease = 1 - Math.pow(1 - k, 4);
-        el.textContent = fmt(Math.round(to * ease));
-        if (k < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
-  }, { threshold: 0.5 });
-  $$('[data-count]').forEach((el) => countIO.observe(el));
-
-  /* =========================================================
-     6. 智慧模拟法庭：阶段推进 + 角色实时评分联动
+     5. 智慧模拟法庭：阶段推进 + 角色实时评分联动
      ========================================================= */
   const courtScript = [
     [['书记员', '请全体起立，审判长、审判员入庭。'], ['审判长 · AI', '现在开庭。核对当事人及诉讼代理人身份，宣布法庭纪律。']],
@@ -267,10 +352,10 @@
   }));
 
   /* =========================================================
-     7. 平台动态与通知分类筛选
+     6. 平台动态与华政光影分类筛选
      ========================================================= */
   const noticeTabs = $$('#noticeTabs button');
-  const notices = $$('#noticeList .notice');
+  const notices = $$('#noticeList .ncard');
   noticeTabs.forEach((tab) => tab.addEventListener('click', () => {
     const cat = tab.dataset.cat;
     noticeTabs.forEach((t) => t.classList.toggle('is-on', t === tab));
@@ -281,14 +366,13 @@
   }));
 
   /* =========================================================
-     8. 校园画廊：自动平滑循环播放 + 鼠标放上即停 + 建筑志灯箱
+     7. 校园画卷：自动平滑循环播放 + 鼠标放上即停 + 建筑志灯箱
      ========================================================= */
   const galleryWrap = $('#galleryWrap');
   const galleryTrack = $('#galleryTrack');
   const galleryDot = $('#galleryDot');
   const baseShots = galleryTrack ? $$('.shot', galleryTrack) : [];
 
-  // 复制一组卡片以实现无缝循环滚动（导出静态图时不复制）
   if (!isExport && galleryTrack && baseShots.length) {
     baseShots.forEach((node) => {
       const clone = node.cloneNode(true);
@@ -301,15 +385,14 @@
   let marqueeX = 0;
   let marqueeTargetOffset = 0;
   let marqueePaused = false;
-  let marqueeSpeed = 1; // 1 = 正常播放, 0 = 暂停
+  let marqueeSpeed = 1;
   let lastMarqueeT = performance.now();
 
   const getLoopWidth = () => {
-    if (!galleryTrack || !baseShots.length) return 3000;
-    // 前 6 张卡片及其间距的总宽度
+    if (!galleryTrack || !baseShots.length) return 3600;
     let w = 0;
     for (let i = 0; i < baseShots.length; i++) {
-      w += baseShots[i].offsetWidth + 20;
+      w += baseShots[i].offsetWidth + 18;
     }
     return w;
   };
@@ -324,19 +407,17 @@
   galleryWrap?.addEventListener('focusin', () => setGalleryPause(true));
   galleryWrap?.addEventListener('focusout', () => setGalleryPause(false));
 
-  $('#gNext')?.addEventListener('click', () => { marqueeTargetOffset += 500; });
-  $('#gPrev')?.addEventListener('click', () => { marqueeTargetOffset -= 500; });
+  $('#gNext')?.addEventListener('click', () => { marqueeTargetOffset += 460; });
+  $('#gPrev')?.addEventListener('click', () => { marqueeTargetOffset -= 460; });
 
   if (!isExport && !reducedMotion && galleryTrack) {
     const tickMarquee = (now) => {
       const dt = Math.min(0.05, (now - lastMarqueeT) / 1000) || 0.016;
       lastMarqueeT = now;
 
-      // 鼠标移入时柔和减速至 0，移出时柔和恢复
       const targetSpeed = marqueePaused ? 0 : 1;
-      marqueeSpeed += (targetSpeed - marqueeSpeed) * Math.min(1, dt * 10);
+      marqueeSpeed += (targetSpeed - marqueeSpeed) * Math.min(1, dt * 12);
 
-      // 左右按钮点击的平滑位移叠加
       let stepDelta = 0;
       if (Math.abs(marqueeTargetOffset) > 0.5) {
         stepDelta = marqueeTargetOffset * Math.min(1, dt * 9);
@@ -344,7 +425,7 @@
       }
 
       const loopW = getLoopWidth();
-      marqueeX += (44 * marqueeSpeed * dt) + stepDelta;
+      marqueeX += (42 * marqueeSpeed * dt) + stepDelta;
       if (marqueeX >= loopW) marqueeX -= loopW;
       if (marqueeX < 0) marqueeX += loopW;
 
@@ -354,7 +435,9 @@
     requestAnimationFrame(tickMarquee);
   }
 
-  /* 灯箱与弹窗控制 */
+  /* =========================================================
+     8. 灯箱、登录与 Spotlight 检索弹窗
+     ========================================================= */
   const loginModal = $('#loginModal');
   const searchModal = $('#searchModal');
   const lightboxModal = $('#lightboxModal');
@@ -407,9 +490,6 @@
   $('#lbPrev')?.addEventListener('click', () => renderLightbox(lbIdx - 1));
   $('#lbNext')?.addEventListener('click', () => renderLightbox(lbIdx + 1));
 
-  /* =========================================================
-     9. 登录卡片与登录弹窗（多实例复用 + 矢量二维码）
-     ========================================================= */
   $$('[data-auth-widget]').forEach((widget) => {
     const seg = $('.segment', widget);
     const buttons = $$('button', seg);
@@ -463,9 +543,6 @@
     }
   });
 
-  /* =========================================================
-     10. Spotlight 全局检索（Ctrl+K / ⌘+K）
-     ========================================================= */
   const catalog = [
     { cat: '学习资源', title: '《中华人民共和国民法典》合同编通则司法解释与关联判例', sub: '法规与指导案例库', mod: 0 },
     { cat: '学习资源', title: '最高人民法院指导性案例要旨汇编（全本智能检索）', sub: '裁判规则库', mod: 0 },
@@ -528,7 +605,8 @@
     const row = e.target.closest('.sp-item');
     if (!row || row.dataset.mod === undefined) return;
     closeAllModals();
-    jumpToWorkbench(+row.dataset.mod, true);
+    activateWorkbench(+row.dataset.mod);
+    setActiveScreen(2, true);
   });
 
   addEventListener('keydown', (e) => {
