@@ -366,235 +366,311 @@ body.mega-open .nav-backdrop { opacity: 1; visibility: visible; pointer-events: 
 @keyframes slideBar { from { width: 0; } to { width: 100%; } }
 
 /* =========================================================
-   独立板块 02：四大板块（严格参考图一北大官网四张竖卡 + 下方三一体）
+   独立板块 02：四大板块（1:1 还原北大官网「专题·网站」细长雅致竖卷 + 悬停方现内容）
    ========================================================= */
 .pku-modules {
-  padding: 88px 0 44px;
-  background: var(--paper);
+  padding: 64px 0 0;
+  background: var(--white);
 }
-/* 古典法律柱式细竖纹 + 顶部红金线装饰 */
-.stripe-bg {
-  position: absolute; inset: 0; pointer-events: none; z-index: 0;
-  background-image:
-    repeating-linear-gradient(90deg, rgba(168, 34, 39, .035) 0, rgba(168, 34, 39, .035) 1px, transparent 1px, transparent 88px),
-    radial-gradient(circle at 88% 14%, rgba(168, 34, 39, .06), transparent 42%);
+.pku-modules__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.pku-modules__inner { display: flex; flex-direction: column; gap: 22px; }
-
-/* 顶部横线从左到右依次展开导引条 */
-.pku-topbar__head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
-.pku-topbar__hint { font-size: 13.5px; color: var(--gray); }
-.pku-topline { height: 2px; background: #E3DFD7; position: relative; overflow: hidden; border-radius: 2px; }
-.pku-topline i {
-  display: block; height: 100%; width: 25%;
-  background: linear-gradient(90deg, var(--red), var(--gold));
-  transition: width .65s var(--ease-out);
-}
-
 .pku-stage {
-  display: grid;
-  grid-template-columns: 112px 1fr;
-  gap: 28px;
+  display: flex;
   align-items: stretch;
+  justify-content: center;
+  gap: 68px;
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
 }
 
-/* 左侧：北大式竖排大字标题 + 圆形朱印入口 */
+/* 左侧：北大式极简纯白留白竖排标题 + 虚线圆环箭头 + 查看更多 */
 .pku-side {
-  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-  padding: 28px 0 18px;
-  border-left: 2px solid var(--red);
-  background: rgba(255,255,255,.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 84px 0 42px;
+  width: 64px;
+  flex: none;
 }
 .pku-side__title {
   writing-mode: vertical-rl;
   font-family: var(--serif);
-  font-size: 36px;
-  font-weight: 600;
+  font-size: 34px;
+  font-weight: 400;
   letter-spacing: .34em;
-  color: var(--ink);
+  color: #262626;
   line-height: 1;
 }
-.pku-side__title span { color: var(--red); }
+.pku-side__title span { color: #262626; }
 .pku-side__btn {
-  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
   color: var(--red);
 }
 .pku-side__ring {
-  width: 44px; height: 44px; border-radius: 50%;
-  border: 1.5px dashed var(--red);
-  display: grid; place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px dashed rgba(168, 34, 39, .55);
+  display: grid;
+  place-items: center;
   position: relative;
   transition: transform .35s var(--ease), background .35s;
 }
 .pku-side__ring::before {
-  content: ""; position: absolute; inset: 4px; border-radius: 50%;
-  border: 1px solid rgba(168,34,39,.35);
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px solid rgba(168, 34, 39, .45);
 }
-.pku-side__ring i { font-style: normal; font-size: 20px; line-height: 1; }
-.pku-side__btn:hover .pku-side__ring { background: var(--red); color: #fff; transform: scale(1.06); }
+.pku-side__ring i { font-style: normal; font-size: 16px; line-height: 1; color: var(--red); }
+.pku-side__btn:hover .pku-side__ring { background: var(--red); transform: scale(1.06); }
+.pku-side__btn:hover .pku-side__ring i { color: #fff; }
 .pku-side__more {
   writing-mode: vertical-rl;
   font-family: var(--serif);
-  font-size: 13px;
-  letter-spacing: .28em;
+  font-size: 12px;
+  letter-spacing: .24em;
   color: var(--red);
 }
 
-/* 右侧：北大式四张高竖幅卡片并排 + 悬停横向舒展 */
+/* 右侧：四张等宽细长高挑竖卷（222px × 548px，比例 1:2.47，细长挺拔） */
 .pku-cards {
   display: flex;
-  gap: 18px;
-  height: 468px;
+  gap: 22px;
+  height: 548px;
 }
 .pcard {
   position: relative;
-  flex: 1;
-  border-radius: 6px;
+  width: 222px;
+  height: 548px;
+  flex: none;
   overflow: hidden;
   cursor: pointer;
   outline: none;
   color: #fff;
-  box-shadow: 0 18px 44px rgba(20, 16, 16, .12);
-  transition: flex .72s var(--ease-out), transform .45s var(--ease-out), box-shadow .45s var(--ease-out);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .07);
+  transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out);
 }
-/* 卡片顶部金红横线从左到右展开 */
-.pcard::before {
-  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; z-index: 6;
-  background: linear-gradient(90deg, var(--gold), #fff, var(--gold));
-  transform: scaleX(0); transform-origin: 0 50%;
-  transition: transform .6s var(--ease-out);
+.pcard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, .14);
 }
-.pcard:hover, .pcard.is-active {
-  flex: 1.65;
-  transform: translateY(-4px);
-  box-shadow: 0 28px 64px rgba(120, 18, 24, .22);
-}
-.pcard:hover::before, .pcard.is-active::before { transform: scaleX(1); }
+.pcard__canvas { position: absolute; inset: 0; z-index: 1; }
 
-.pcard__bg {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  transform: scale(1.06); transition: transform 1.2s var(--ease-out), opacity .6s;
+/* 卡一：明快朱砂红 → 暖橙金（还原北大第一张竖卡的明快光泽） */
+.pcard--vermilion .pcard__canvas {
+  background:
+    radial-gradient(circle at 80% 18%, rgba(255, 210, 140, .28), transparent 45%),
+    linear-gradient(175deg, #B81D22 0%, #D42E26 52%, #E27A48 100%);
 }
-.pcard:hover .pcard__bg, .pcard.is-active .pcard__bg { transform: scale(1); }
-
-/* 四张竖卡对应图一北大的四种经典东方色调：正红、绛红、宣纸鎏金、黛青灰蓝 */
-.pcard--crimson .pcard__tint {
-  position: absolute; inset: 0;
-  background: linear-gradient(170deg, rgba(162, 24, 30, .90) 0%, rgba(126, 16, 22, .84) 52%, rgba(78, 10, 14, .95) 100%);
+/* 卡二：丝绸绯红 → 璀璨金红（还原北大第二张竖卡的绸缎层次） */
+.pcard--ruby .pcard__canvas {
+  background:
+    radial-gradient(circle at 20% 80%, rgba(235, 160, 75, .25), transparent 50%),
+    linear-gradient(165deg, #8B0E13 0%, #B9181E 56%, #881216 100%);
 }
-.pcard--burgundy .pcard__tint {
-  position: absolute; inset: 0;
-  background: linear-gradient(170deg, rgba(136, 20, 26, .84) 0%, rgba(92, 16, 22, .72) 50%, rgba(44, 10, 14, .94) 100%);
+/* 卡三：清雅米金宣纸（还原北大第三张「北京大学展览网」明亮米金色） */
+.pcard--parchment .pcard__canvas {
+  background:
+    linear-gradient(180deg, #C7AE7B 0%, #DFCEAA 35%, #E7D8B6 72%, #D8C093 100%);
 }
-.pcard--gold .pcard__tint {
-  position: absolute; inset: 0;
-  background: linear-gradient(170deg, rgba(182, 146, 88, .88) 0%, rgba(148, 114, 62, .78) 52%, rgba(92, 68, 34, .94) 100%);
-}
-.pcard--slate .pcard__tint {
-  position: absolute; inset: 0;
-  background: linear-gradient(170deg, rgba(84, 94, 114, .86) 0%, rgba(58, 66, 84, .76) 52%, rgba(32, 38, 50, .94) 100%);
+/* 卡四：烟雨博雅灰蓝（还原北大第四张「这里视北大」雾感灰蓝色） */
+.pcard--mist .pcard__canvas {
+  background:
+    linear-gradient(180deg, #8F95A8 0%, #9CA2B5 55%, #7F8599 100%);
 }
 
-/* 古典法典与几何纹样暗线 */
-.pcard__pattern {
-  position: absolute; right: -10px; top: 10px; width: 210px; height: 340px;
-  color: rgba(255, 238, 204, .18); stroke-width: 1; pointer-events: none; z-index: 1;
+/* 卡片底部艺术建筑与雕像融合层 */
+.pcard__art {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  transition: transform .95s var(--ease-out);
+}
+.pcard:hover .pcard__art { transform: scale(1.04); }
+.pcard__art--bottom {
+  left: 0; right: 0; bottom: 0; height: 42%; width: 100%; object-fit: cover;
+  mix-blend-mode: luminosity; opacity: .38;
+  -webkit-mask-image: linear-gradient(to top, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 35%, transparent 100%);
+}
+.pcard__art--statue {
+  right: -12px; bottom: 0; width: 100%; height: 54%; object-fit: cover; object-position: 35% 20%;
+  mix-blend-mode: luminosity; opacity: .45;
+  -webkit-mask-image: radial-gradient(circle at 65% 75%, #000 30%, transparent 78%);
+  mask-image: radial-gradient(circle at 65% 75%, #000 30%, transparent 78%);
+}
+.pcard__art--arch {
+  left: 0; right: 0; bottom: 0; width: 100%; height: 48%; object-fit: cover;
+  mix-blend-mode: multiply; opacity: .52;
+  -webkit-mask-image: linear-gradient(to top, #000 40%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 40%, transparent 100%);
+}
+.pcard__art--fullmist {
+  inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%;
+  mix-blend-mode: soft-light; opacity: .42;
 }
 
-/* 右上角古典朱印/金印字章 */
-.pcard__emblem {
-  position: absolute; right: 20px; top: 20px; z-index: 3;
-  width: 36px; height: 36px; border-radius: 6px;
-  border: 1px solid rgba(255, 235, 195, .55);
-  background: rgba(255, 255, 255, .10);
-  backdrop-filter: blur(8px);
-  font-family: var(--serif); font-size: 16px; font-weight: 600;
-  color: var(--gold-light);
-  display: grid; place-items: center;
+/* 右上角精致法典徽记与卡三顶部细带 */
+.pcard__crest {
+  position: absolute; right: 18px; top: 22px; width: 46px; height: 46px; z-index: 3;
+  color: rgba(255, 225, 165, .75); stroke-width: 1.2;
+}
+.pcard__topband {
+  position: absolute; top: 0; left: 0; right: 0; height: 24px; z-index: 3;
+  background: rgba(150, 122, 72, .55);
+  display: flex; align-items: center; padding: 0 14px;
+  font-size: 9.5px; letter-spacing: .16em; color: rgba(255,255,255,.9);
+}
+.pcard__seal-watermark {
+  position: absolute; left: 50%; top: 27%; width: 150px; height: 150px;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  opacity: .09; z-index: 2; pointer-events: none; filter: sepia(1);
 }
 
-/* 左上角北大式竖排宋体标题与竖排副文 */
-.pcard__vert {
-  position: absolute; left: 24px; top: 26px; z-index: 3;
-  display: flex; flex-direction: row-reverse; align-items: flex-start; gap: 14px;
-  max-height: 290px;
+/* 左上角细长竖排宋体正文（完全对齐北大排版） */
+.pcard__vtext {
+  position: absolute;
+  left: 24px;
+  top: 42px;
+  z-index: 3;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  max-height: 390px;
 }
-.pcard__vert h3 {
+.pcard__vline {
   writing-mode: vertical-rl;
   font-family: var(--serif);
-  font-size: 30px;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: .18em;
+  color: rgba(255, 255, 255, .95);
+  line-height: 1.35;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .14);
+}
+
+/* 卡一、卡二中段竖排书法感大字 */
+.pcard__vcalligraphy {
+  position: absolute;
+  right: 54px;
+  top: 165px;
+  z-index: 3;
+  display: flex;
+  gap: 14px;
+}
+.pcard__vcalligraphy span {
+  writing-mode: vertical-rl;
+  font-family: var(--serif);
+  font-size: 23px;
   font-weight: 600;
-  letter-spacing: .24em;
-  color: #fff;
-  text-shadow: 0 2px 12px rgba(0,0,0,.25);
+  letter-spacing: .28em;
+  color: rgba(255, 248, 232, .96);
+  text-shadow: 0 2px 12px rgba(120, 16, 16, .35);
 }
-.pcard__vsub {
+.pcard__vcalligraphy span:first-child { margin-top: 32px; }
+
+/* 卡三「微专业」镂空描边古典大字（还原北大卡三「北大展览」镂空字） */
+.pcard__hollow {
+  position: absolute;
+  right: 36px;
+  top: 170px;
+  z-index: 3;
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 8px;
+}
+.pcard__hollow span {
   writing-mode: vertical-rl;
   font-family: var(--serif);
-  font-size: 13.5px;
-  letter-spacing: .16em;
-  color: rgba(255, 246, 228, .86);
-  border-right: 1px solid rgba(255, 235, 195, .28);
-  padding-right: 10px;
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(132, 102, 52, .62);
+  line-height: 1.05;
 }
+.pcard__hollow span:last-child { margin-top: 30px; }
 
-/* 右下角北大式竖排「查看更多 |」 */
+/* 右下角竖排「查看更多 |」（带底部延伸细竖线） */
 .pcard__more {
-  position: absolute; right: 20px; bottom: 20px; z-index: 3;
+  position: absolute;
+  right: 22px;
+  bottom: 0;
+  z-index: 3;
   writing-mode: vertical-rl;
-  font-family: var(--serif); font-size: 12.5px; letter-spacing: .22em;
-  color: rgba(255, 240, 210, .86);
-  display: flex; align-items: center; gap: 8px;
-  transition: opacity .35s;
+  font-family: var(--serif);
+  font-size: 12px;
+  letter-spacing: .22em;
+  color: rgba(255, 255, 255, .90);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: opacity .35s var(--ease);
 }
 .pcard__more::after {
-  content: ""; display: block; width: 1px; height: 22px; background: rgba(255, 240, 210, .65);
+  content: "";
+  display: block;
+  width: 1px;
+  height: 36px;
+  background: rgba(255, 255, 255, .72);
 }
-.pcard.is-active .pcard__more, .pcard:hover .pcard__more { opacity: 0; }
 
-/* 展开态底部横向详情抽屉 */
-.pcard__drawer {
-  position: absolute; left: 18px; right: 18px; bottom: 18px; z-index: 4;
-  padding: 16px 18px; border-radius: 12px;
-  background: rgba(20, 16, 18, .62);
-  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 235, 195, .26);
-  opacity: 0; transform: translateY(14px); pointer-events: none;
-  transition: opacity .45s var(--ease) .08s, transform .5s var(--ease-out) .08s;
+/* 仅当鼠标滑到卡片上面时，才优雅浮现详情层（默认完全隐藏！） */
+.pcard__hover {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  padding: 36px 24px 28px;
+  background: linear-gradient(180deg, rgba(148, 22, 28, .92) 0%, rgba(102, 14, 18, .96) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity .38s var(--ease), transform .42s var(--ease-out);
 }
-.pcard.is-active .pcard__drawer, .pcard:hover .pcard__drawer {
-  opacity: 1; transform: none; pointer-events: auto;
+.pcard--parchment .pcard__hover {
+  background: linear-gradient(180deg, rgba(156, 124, 68, .93) 0%, rgba(112, 86, 42, .96) 100%);
 }
-.pcard__num { font-size: 11px; letter-spacing: .14em; color: var(--gold-light); font-weight: 600; }
-.pcard__drawer p { font-size: 13.5px; line-height: 1.62; color: rgba(255,255,255,.92); margin-top: 6px; }
-.pcard__pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.pcard__pills span {
-  font-size: 11.5px; padding: 2px 9px; border-radius: 980px;
-  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); color: #fff;
+.pcard--mist .pcard__hover {
+  background: linear-gradient(180deg, rgba(96, 104, 126, .93) 0%, rgba(64, 70, 88, .96) 100%);
 }
-.pcard__go {
-  display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 500;
-  color: var(--gold-light);
+.pcard:hover .pcard__hover,
+.pcard:focus-visible .pcard__hover {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
 }
-.pcard__go:hover { color: #fff; text-decoration: underline; }
-
-/* 图三下方的「师生一体 · 本研一体 · 学训一体」移至卡片下方 */
-.pillars--cards {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
-  padding: 20px 26px; border-radius: 14px;
-  background: var(--white); border: 1px solid #E6E2DA;
-  box-shadow: 0 12px 32px rgba(20, 16, 16, .04);
+.pcard__hnum { font-size: 10.5px; letter-spacing: .16em; color: rgba(255,240,210,.82); font-weight: 600; }
+.pcard__hover h4 {
+  font-family: var(--serif); font-size: 26px; font-weight: 600; color: #fff;
+  margin: 6px 0 12px; letter-spacing: .08em;
 }
-.pillar { display: flex; align-items: center; gap: 16px; position: relative; }
-.pillar + .pillar { border-left: 1px solid #EAE6DE; padding-left: 22px; }
-.pillar__tag {
-  width: 36px; height: 36px; flex: none; border-radius: 8px;
-  background: var(--red-soft); color: var(--red);
-  font-family: var(--serif); font-size: 14px; font-weight: 600;
-  display: grid; place-items: center;
+.pcard__hover p { font-size: 13.5px; line-height: 1.72; color: rgba(255,255,255,.92); }
+.pcard__hpills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.pcard__hpills span {
+  font-size: 11.5px; padding: 3px 10px; border-radius: 980px;
+  background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.24); color: #fff;
 }
-.pillar__title { display: block; font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: .08em; color: var(--ink); line-height: 1.25; }
-.pillar__desc { display: block; color: var(--gray); font-size: 13.5px; margin-top: 2px; }
+.pcard__hlink {
+  display: inline-block; margin-top: 20px; padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,.2);
+  font-size: 13.5px; font-weight: 500; color: var(--gold-light);
+}
+.pcard__hlink:hover { color: #fff; }
 
 /* =========================================================
    独立板块 03：四板块深度交互工作台
