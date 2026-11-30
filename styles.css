@@ -366,124 +366,129 @@ body.mega-open .nav-backdrop { opacity: 1; visibility: visible; pointer-events: 
 @keyframes slideBar { from { width: 0; } to { width: 100%; } }
 
 /* =========================================================
-   独立板块 02：四大板块（1:1 还原北大官网「专题·网站」细长雅致竖卷 + 悬停方现内容）
+   独立板块 02：四大板块（1:1 复刻 pku.edu.cn .home9 尺寸、微软雅黑字体、左上角模块名与悬停解释）
    ========================================================= */
 .pku-modules {
   padding: 64px 0 0;
-  background: var(--white);
+  background: #ffffff;
+  font-family: "微软雅黑", "Microsoft YaHei", "黑体", sans-serif;
+}
+.pku-modules .container {
+  width: min(1360px, 90vw);
 }
 .pku-modules__inner {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
 }
 .pku-stage {
   display: flex;
-  align-items: stretch;
-  justify-content: center;
-  gap: 68px;
+  align-items: center;
+  position: relative;
   width: 100%;
-  max-width: 1140px;
-  margin: 0 auto;
 }
 
-/* 左侧：北大式极简纯白留白竖排标题 + 虚线圆环箭头 + 查看更多 */
+/* 左侧：1:1 复刻 .home9 .title (max-width:50px, fz40 vertical-lr, more margin-top:150px) */
 .pku-side {
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
+  text-align: left;
+  max-width: 50px;
+  width: 50px;
   align-items: center;
-  justify-content: space-between;
-  padding: 84px 0 42px;
-  width: 64px;
-  flex: none;
 }
 .pku-side__title {
-  writing-mode: vertical-rl;
-  font-family: var(--serif);
-  font-size: 34px;
-  font-weight: 400;
-  letter-spacing: .34em;
-  color: #262626;
-  line-height: 1;
+  writing-mode: vertical-lr;
+  font-family: "微软雅黑", "Microsoft YaHei", "黑体", sans-serif;
+  font-size: 40px;
+  line-height: 1.3;
+  font-weight: normal;
+  letter-spacing: .12em;
+  color: #000;
 }
-.pku-side__title span { color: #262626; }
+.pku-side__title span { color: #000; }
 .pku-side__btn {
-  display: flex;
-  flex-direction: column;
+  writing-mode: vertical-lr;
+  font-family: "微软雅黑", "Microsoft YaHei", "黑体", sans-serif;
+  font-size: 14px;
+  margin-top: 150px;
+  color: #94070a;
+  display: inline-flex;
   align-items: center;
-  gap: 16px;
-  color: var(--red);
+  line-height: 45px;
 }
 .pku-side__ring {
-  width: 38px;
-  height: 38px;
+  width: 45px;
+  height: 45px;
+  margin-bottom: 20px;
   border-radius: 50%;
-  border: 1px dashed rgba(168, 34, 39, .55);
+  border: 1px dashed #94070a;
   display: grid;
   place-items: center;
   position: relative;
-  transition: transform .35s var(--ease), background .35s;
+  transition: transform .25s ease-out, background .25s ease-out;
 }
 .pku-side__ring::before {
   content: "";
   position: absolute;
   inset: 4px;
   border-radius: 50%;
-  border: 1px solid rgba(168, 34, 39, .45);
+  border: 1px solid rgba(148, 7, 10, .45);
 }
-.pku-side__ring i { font-style: normal; font-size: 16px; line-height: 1; color: var(--red); }
-.pku-side__btn:hover .pku-side__ring { background: var(--red); transform: scale(1.06); }
+.pku-side__ring i { font-style: normal; font-size: 16px; line-height: 1; color: #94070a; }
+.pku-side__btn:hover .pku-side__ring { background: #94070a; }
 .pku-side__btn:hover .pku-side__ring i { color: #fff; }
 .pku-side__more {
-  writing-mode: vertical-rl;
-  font-family: var(--serif);
-  font-size: 12px;
-  letter-spacing: .24em;
-  color: var(--red);
+  writing-mode: vertical-lr;
+  font-family: "微软雅黑", "Microsoft YaHei", "黑体", sans-serif;
+  font-size: 14px;
+  letter-spacing: .12em;
+  color: #94070a;
 }
 
-/* 右侧：四张等宽细长高挑竖卷（222px × 548px，比例 1:2.47，细长挺拔） */
+/* 右侧：1:1 复刻 .home9 .list (margin-left:140px; flex:1) 与 .home9 .item (flex:1; margin-left:20px; height:640px) */
 .pku-cards {
   display: flex;
-  gap: 22px;
-  height: 548px;
+  margin-left: 140px;
+  flex: 1;
 }
 .pcard {
+  flex: 1;
+  margin-left: 20px;
+  height: 640px;
+  color: #fff;
   position: relative;
-  width: 222px;
-  height: 548px;
-  flex: none;
   overflow: hidden;
   cursor: pointer;
   outline: none;
-  color: #fff;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, .07);
-  transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out);
 }
-.pcard:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, .14);
-}
-.pcard__canvas { position: absolute; inset: 0; z-index: 1; }
+.pcard:first-child { margin-left: 0; }
 
-/* 卡一：明快朱砂红 → 暖橙金（还原北大第一张竖卡的明快光泽） */
+.pcard__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transition: transform .6s ease-out;
+}
+.pcard:hover .pcard__canvas { transform: scale(1.08); }
+
+/* 四张竖卡底色（保留当前一版配色与图片） */
 .pcard--vermilion .pcard__canvas {
   background:
     radial-gradient(circle at 80% 18%, rgba(255, 210, 140, .28), transparent 45%),
     linear-gradient(175deg, #B81D22 0%, #D42E26 52%, #E27A48 100%);
 }
-/* 卡二：丝绸绯红 → 璀璨金红（还原北大第二张竖卡的绸缎层次） */
 .pcard--ruby .pcard__canvas {
   background:
     radial-gradient(circle at 20% 80%, rgba(235, 160, 75, .25), transparent 50%),
     linear-gradient(165deg, #8B0E13 0%, #B9181E 56%, #881216 100%);
 }
-/* 卡三：清雅米金宣纸（还原北大第三张「北京大学展览网」明亮米金色） */
 .pcard--parchment .pcard__canvas {
   background:
     linear-gradient(180deg, #C7AE7B 0%, #DFCEAA 35%, #E7D8B6 72%, #D8C093 100%);
 }
-/* 卡四：烟雨博雅灰蓝（还原北大第四张「这里视北大」雾感灰蓝色） */
 .pcard--mist .pcard__canvas {
   background:
     linear-gradient(180deg, #8F95A8 0%, #9CA2B5 55%, #7F8599 100%);
@@ -494,159 +499,109 @@ body.mega-open .nav-backdrop { opacity: 1; visibility: visible; pointer-events: 
   position: absolute;
   z-index: 2;
   pointer-events: none;
-  transition: transform .95s var(--ease-out);
+  transition: transform .6s ease-out;
 }
-.pcard:hover .pcard__art { transform: scale(1.04); }
+.pcard:hover .pcard__art { transform: scale(1.1); }
 .pcard__art--bottom {
-  left: 0; right: 0; bottom: 0; height: 42%; width: 100%; object-fit: cover;
-  mix-blend-mode: luminosity; opacity: .38;
+  left: 0; right: 0; bottom: 0; height: 44%; width: 100%; object-fit: cover;
+  mix-blend-mode: luminosity; opacity: .40;
   -webkit-mask-image: linear-gradient(to top, #000 35%, transparent 100%);
   mask-image: linear-gradient(to top, #000 35%, transparent 100%);
 }
 .pcard__art--statue {
-  right: -12px; bottom: 0; width: 100%; height: 54%; object-fit: cover; object-position: 35% 20%;
-  mix-blend-mode: luminosity; opacity: .45;
+  right: -12px; bottom: 0; width: 100%; height: 56%; object-fit: cover; object-position: 35% 20%;
+  mix-blend-mode: luminosity; opacity: .46;
   -webkit-mask-image: radial-gradient(circle at 65% 75%, #000 30%, transparent 78%);
   mask-image: radial-gradient(circle at 65% 75%, #000 30%, transparent 78%);
 }
 .pcard__art--arch {
-  left: 0; right: 0; bottom: 0; width: 100%; height: 48%; object-fit: cover;
+  left: 0; right: 0; bottom: 0; width: 100%; height: 50%; object-fit: cover;
   mix-blend-mode: multiply; opacity: .52;
   -webkit-mask-image: linear-gradient(to top, #000 40%, transparent 100%);
   mask-image: linear-gradient(to top, #000 40%, transparent 100%);
 }
 .pcard__art--fullmist {
   inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%;
-  mix-blend-mode: soft-light; opacity: .42;
+  mix-blend-mode: soft-light; opacity: .44;
 }
 
-/* 右上角精致法典徽记与卡三顶部细带 */
 .pcard__crest {
-  position: absolute; right: 18px; top: 22px; width: 46px; height: 46px; z-index: 3;
+  position: absolute; right: 24px; top: 28px; width: 52px; height: 52px; z-index: 3;
   color: rgba(255, 225, 165, .75); stroke-width: 1.2;
 }
 .pcard__topband {
-  position: absolute; top: 0; left: 0; right: 0; height: 24px; z-index: 3;
+  position: absolute; top: 0; left: 0; right: 0; height: 26px; z-index: 3;
   background: rgba(150, 122, 72, .55);
-  display: flex; align-items: center; padding: 0 14px;
-  font-size: 9.5px; letter-spacing: .16em; color: rgba(255,255,255,.9);
+  display: flex; align-items: center; padding: 0 16px;
+  font-size: 10px; letter-spacing: .16em; color: rgba(255,255,255,.9);
 }
 .pcard__seal-watermark {
-  position: absolute; left: 50%; top: 27%; width: 150px; height: 150px;
+  position: absolute; left: 54%; top: 30%; width: 185px; height: 185px;
   transform: translate(-50%, -50%) rotate(-8deg);
-  opacity: .09; z-index: 2; pointer-events: none; filter: sepia(1);
+  opacity: .10; z-index: 2; pointer-events: none; filter: sepia(1);
 }
 
-/* 左上角细长竖排宋体正文（完全对齐北大排版） */
-.pcard__vtext {
+/* 1:1 复刻 .home9 .item .tit (left:30px; top:40px; writing-mode:vertical-lr) 与 .tit .h (font-size:24px) */
+.pcard__tit {
   position: absolute;
-  left: 24px;
-  top: 42px;
+  left: 30px;
+  top: 40px;
   z-index: 3;
-  display: flex;
-  flex-direction: row;
-  gap: 10px;
-  max-height: 390px;
+  writing-mode: vertical-lr;
+  max-height: 70%;
 }
-.pcard__vline {
-  writing-mode: vertical-rl;
-  font-family: var(--serif);
-  font-size: 16px;
-  font-weight: 400;
-  letter-spacing: .18em;
-  color: rgba(255, 255, 255, .95);
-  line-height: 1.35;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, .14);
+.pcard__h {
+  font-family: "微软雅黑", "Microsoft YaHei", "黑体", sans-serif;
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: normal;
+  letter-spacing: .12em;
+  color: #fff;
 }
 
-/* 卡一、卡二中段竖排书法感大字 */
-.pcard__vcalligraphy {
-  position: absolute;
-  right: 54px;
-  top: 165px;
-  z-index: 3;
-  display: flex;
-  gap: 14px;
-}
-.pcard__vcalligraphy span {
-  writing-mode: vertical-rl;
-  font-family: var(--serif);
-  font-size: 23px;
-  font-weight: 600;
-  letter-spacing: .28em;
-  color: rgba(255, 248, 232, .96);
-  text-shadow: 0 2px 12px rgba(120, 16, 16, .35);
-}
-.pcard__vcalligraphy span:first-child { margin-top: 32px; }
-
-/* 卡三「微专业」镂空描边古典大字（还原北大卡三「北大展览」镂空字） */
-.pcard__hollow {
-  position: absolute;
-  right: 36px;
-  top: 170px;
-  z-index: 3;
-  display: flex;
-  flex-direction: row-reverse;
-  gap: 8px;
-}
-.pcard__hollow span {
-  writing-mode: vertical-rl;
-  font-family: var(--serif);
-  font-size: 38px;
-  font-weight: 700;
-  letter-spacing: .18em;
-  color: transparent;
-  -webkit-text-stroke: 1.2px rgba(132, 102, 52, .62);
-  line-height: 1.05;
-}
-.pcard__hollow span:last-child { margin-top: 30px; }
-
-/* 右下角竖排「查看更多 |」（带底部延伸细竖线） */
+/* 1:1 复刻 .home9 .item .more1 (right:30px; bottom:0px; writing-mode:vertical-lr; :after height:40px) */
 .pcard__more {
   position: absolute;
-  right: 22px;
-  bottom: 0;
+  right: 30px;
+  bottom: 0px;
   z-index: 3;
-  writing-mode: vertical-rl;
-  font-family: var(--serif);
-  font-size: 12px;
-  letter-spacing: .22em;
-  color: rgba(255, 255, 255, .90);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  transition: opacity .35s var(--ease);
+  writing-mode: vertical-lr;
+  text-align: center;
+  font-family: "微软雅黑", "Microsoft YaHei", "黑体", sans-serif;
+  font-size: 16px;
+  color: #fff;
+  letter-spacing: .06em;
 }
 .pcard__more::after {
   content: "";
-  display: block;
-  width: 1px;
-  height: 36px;
-  background: rgba(255, 255, 255, .72);
+  border-left: 1px solid #fff;
+  display: inline-block;
+  height: 40px;
+  margin-top: 8px;
 }
 
-/* 仅当鼠标滑到卡片上面时，才优雅浮现详情层（默认完全隐藏！） */
+/* 鼠标放上去才出现的解释内容（默认完全隐藏） */
 .pcard__hover {
   position: absolute;
   inset: 0;
   z-index: 5;
-  padding: 36px 24px 28px;
-  background: linear-gradient(180deg, rgba(148, 22, 28, .92) 0%, rgba(102, 14, 18, .96) 100%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  padding: 40px 28px 34px;
+  background: linear-gradient(180deg, rgba(148, 22, 28, .22) 0%, rgba(132, 18, 24, .88) 38%, rgba(88, 10, 14, .96) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(12px);
+  transform: translateY(14px);
   transition: opacity .38s var(--ease), transform .42s var(--ease-out);
 }
 .pcard--parchment .pcard__hover {
-  background: linear-gradient(180deg, rgba(156, 124, 68, .93) 0%, rgba(112, 86, 42, .96) 100%);
+  background: linear-gradient(180deg, rgba(156, 124, 68, .22) 0%, rgba(142, 110, 56, .88) 38%, rgba(98, 74, 34, .96) 100%);
 }
 .pcard--mist .pcard__hover {
-  background: linear-gradient(180deg, rgba(96, 104, 126, .93) 0%, rgba(64, 70, 88, .96) 100%);
+  background: linear-gradient(180deg, rgba(96, 104, 126, .22) 0%, rgba(82, 90, 110, .88) 38%, rgba(52, 58, 74, .96) 100%);
 }
 .pcard:hover .pcard__hover,
 .pcard:focus-visible .pcard__hover {
@@ -654,21 +609,22 @@ body.mega-open .nav-backdrop { opacity: 1; visibility: visible; pointer-events: 
   pointer-events: auto;
   transform: translateY(0);
 }
-.pcard__hnum { font-size: 10.5px; letter-spacing: .16em; color: rgba(255,240,210,.82); font-weight: 600; }
+.pcard__hnum { font-size: 11px; letter-spacing: .16em; color: rgba(255,240,210,.85); font-weight: 600; }
 .pcard__hover h4 {
-  font-family: var(--serif); font-size: 26px; font-weight: 600; color: #fff;
-  margin: 6px 0 12px; letter-spacing: .08em;
+  font-family: "微软雅黑", "Microsoft YaHei", sans-serif;
+  font-size: 26px; font-weight: 600; color: #fff;
+  margin: 6px 0 12px; letter-spacing: .06em;
 }
-.pcard__hover p { font-size: 13.5px; line-height: 1.72; color: rgba(255,255,255,.92); }
-.pcard__hpills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.pcard__hover p { font-size: 14px; line-height: 1.72; color: rgba(255,255,255,.94); }
+.pcard__hpills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
 .pcard__hpills span {
-  font-size: 11.5px; padding: 3px 10px; border-radius: 980px;
-  background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.24); color: #fff;
+  font-size: 12px; padding: 3px 11px; border-radius: 980px;
+  background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.26); color: #fff;
 }
 .pcard__hlink {
   display: inline-block; margin-top: 20px; padding-top: 14px;
-  border-top: 1px solid rgba(255,255,255,.2);
-  font-size: 13.5px; font-weight: 500; color: var(--gold-light);
+  border-top: 1px solid rgba(255,255,255,.22);
+  font-size: 14px; font-weight: 500; color: var(--gold-light);
 }
 .pcard__hlink:hover { color: #fff; }
 
