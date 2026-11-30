@@ -1,0 +1,823 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>华东政法大学智能学习和仿真实训平台</title>
+<meta name="description" content="笃行致知，明德崇法。融学习资源、数智课程、微专业、模拟实训于一体的华东政法大学未来学习中心主页设计方案。" />
+<meta property="og:title" content="华东政法大学智能学习和仿真实训平台" />
+<meta property="og:description" content="白纸一页，朱印一方 —— 华政智能学习和仿真实训平台主页设计展示" />
+<meta property="og:image" content="https://singgou.github.io/ecupl-smart-platform/assets/photos/taofen_courtyard.jpg" />
+<link rel="icon" href="assets/emblem.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="styles.css" />
+<script>if (/[?&]export/.test(location.search)) document.documentElement.classList.add('export');</script>
+</head>
+<body>
+
+<!-- 顶部阅读进度细线 -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- ============ 导航 + Apple 式展开二级菜单 ============ -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="返回首页">
+      <img class="brand__emblem" src="assets/emblem.svg" alt="华东政法大学校徽" />
+      <span class="brand__school">华东政法大学</span>
+      <span class="brand__divider"></span>
+      <span class="brand__platform">智能学习和仿真实训平台</span>
+    </a>
+
+    <nav class="nav__links" aria-label="主导航">
+      <a href="#modules" data-mega="0" data-go-module="0">学习资源</a>
+      <a href="#modules" data-mega="1" data-go-module="1">数智课程</a>
+      <a href="#modules" data-mega="2" data-go-module="2">微专业</a>
+      <a href="#simulation" data-mega="3">模拟实训</a>
+      <a href="#updates">平台动态</a>
+      <a href="#campus">百年校园</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="search-pill" id="openSearch" type="button" aria-label="全局检索 (Ctrl+K)">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <span>检索</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <a class="btn btn--red btn--sm" href="#login" data-open-login>
+        <svg class="btn__icon" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/></svg>
+        登录
+      </a>
+    </div>
+  </div>
+
+  <!-- 下拉二级面板 -->
+  <div class="mega" id="megaMenu" aria-hidden="true">
+    <div class="mega__inner">
+      <!-- 0: 学习资源 -->
+      <div class="mega__pane is-active" data-pane="0">
+        <div class="mega__intro">
+          <span class="mega__eyebrow">01 · Learning Resources</span>
+          <h3>学习资源</h3>
+          <p>汇聚法律法规、指导性案例与中外法学文献，支持语义级智能关联检索。</p>
+          <a class="link-arrow link-arrow--sm" href="#modules" data-go-module="0">浏览全部资源</a>
+        </div>
+        <div class="mega__col">
+          <h5>权威库藏</h5>
+          <a href="#modules" data-open-search="民法典">国家法律法规数据库<span>实时同步</span></a>
+          <a href="#modules" data-open-search="指导性案例">最高法指导性案例库<span>裁判要旨</span></a>
+          <a href="#modules" data-open-search="法学期刊">中外文核心法学文献<span>全文馆藏</span></a>
+          <a href="#modules" data-open-search="庭审录像">经典庭审实录影像库<span>多维标注</span></a>
+        </div>
+        <div class="mega__col">
+          <h5>数智工具</h5>
+          <a href="#modules" data-open-search="法条关联">法条历史沿革对比</a>
+          <a href="#modules" data-open-search="类案检索">AI 类案要素图谱</a>
+          <a href="#modules" data-go-module="0">华政特色馆藏史料</a>
+        </div>
+        <figure class="mega__card">
+          <img src="assets/photos/corridor.jpg" alt="长宁校区回廊" />
+          <figcaption><span>馆藏精选</span><b>12,000+ 权威法学资源一站直达</b></figcaption>
+        </figure>
+      </div>
+
+      <!-- 1: 数智课程 -->
+      <div class="mega__pane" data-pane="1">
+        <div class="mega__intro">
+          <span class="mega__eyebrow">02 · Digital Courses</span>
+          <h3>数智课程</h3>
+          <p>国家级一流本科课程与研究生精品课矩阵，配备知识图谱与 AI 学伴导学。</p>
+          <a class="link-arrow link-arrow--sm" href="#modules" data-go-module="1">进入课程中心</a>
+        </div>
+        <div class="mega__col">
+          <h5>课程体系</h5>
+          <a href="#modules" data-open-search="民法学">国家级一流本科课程<span>示范精品</span></a>
+          <a href="#modules" data-open-search="数字法治">人工智能与数字法治课群<span>交叉前沿</span></a>
+          <a href="#modules" data-open-search="涉外法治">涉外法治全英文课程<span>国际视野</span></a>
+          <a href="#modules" data-open-search="实务讲堂">司法实务名家讲堂<span>本研贯通</span></a>
+        </div>
+        <div class="mega__col">
+          <h5>伴随式学习</h5>
+          <a href="#modules" data-go-module="1">学科知识图谱导航</a>
+          <a href="#modules" data-go-module="1">AI 学伴 24h 答疑</a>
+          <a href="#modules" data-go-module="1">个性化学习路径诊断</a>
+        </div>
+        <figure class="mega__card">
+          <img src="assets/photos/songjiang_library.jpg" alt="松江校区明珠楼" />
+          <figcaption><span>数智赋能</span><b>860 门精品课程融合知识图谱</b></figcaption>
+        </figure>
+      </div>
+
+      <!-- 2: 微专业 -->
+      <div class="mega__pane" data-pane="2">
+        <div class="mega__intro">
+          <span class="mega__eyebrow">03 · Micro-Majors</span>
+          <h3>微专业</h3>
+          <p>面向国家战略与复合型法治人才需求，轻量化跨学科修读，颁发微专业认证证书。</p>
+          <a class="link-arrow link-arrow--sm" href="#modules" data-go-module="2">查看培养方案</a>
+        </div>
+        <div class="mega__col">
+          <h5>热门方向</h5>
+          <a href="#modules" data-open-search="数据法学">数据法学与算法治理<span>交叉特色</span></a>
+          <a href="#modules" data-open-search="涉外法治">涉外法治与国际仲裁<span>拔尖人才</span></a>
+          <a href="#modules" data-open-search="知识产权">知识产权与科技金融<span>产教融合</span></a>
+          <a href="#modules" data-open-search="合规管理">企业合规与风险防控<span>实务导向</span></a>
+        </div>
+        <div class="mega__col">
+          <h5>修读服务</h5>
+          <a href="#updates">本学期选课报名指南</a>
+          <a href="#modules" data-go-module="2">学分互认与进阶路径</a>
+          <a href="#login" data-open-login>电子微证书核验</a>
+        </div>
+        <figure class="mega__card">
+          <img src="assets/photos/songjiang_axis.jpg" alt="松江校区学术中轴" />
+          <figcaption><span>复合培养</span><b>24 个前沿微专业方向模块修读</b></figcaption>
+        </figure>
+      </div>
+
+      <!-- 3: 模拟实训 -->
+      <div class="mega__pane" data-pane="3">
+        <div class="mega__intro">
+          <span class="mega__eyebrow">04 · Simulation Training</span>
+          <h3>模拟实训</h3>
+          <p>沉浸式智慧模拟法庭、虚拟仿真实验与多智能体庭审对抗，锤炼真实法律实务功底。</p>
+          <a class="link-arrow link-arrow--sm" href="#simulation">走进模拟法庭</a>
+        </div>
+        <div class="mega__col">
+          <h5>实训空间</h5>
+          <a href="#simulation">AI 智慧模拟法庭<span>多角色对抗</span></a>
+          <a href="#simulation">涉外商事仲裁仿真舱<span>双语演练</span></a>
+          <a href="#simulation">物证技术与现场勘查虚拟实验<span>国家级项目</span></a>
+          <a href="#simulation">法律诊所与文书智能批阅<span>即时评议</span></a>
+        </div>
+        <div class="mega__col">
+          <h5>实训支持</h5>
+          <a href="#login" data-open-login>线下智慧庭审室预约</a>
+          <a href="#simulation">往期优秀庭审实训档案</a>
+          <a href="#simulation">实训能力雷达评估报告</a>
+        </div>
+        <figure class="mega__card">
+          <img src="assets/photos/chongfa.jpg" alt="松江校区崇法楼" />
+          <figcaption><span>学训一体</span><b>36 个虚拟仿真与庭审实训场景</b></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+
+<main id="top">
+
+<!-- ============ 首屏 Hero（北大式慢轮播校园影像 + 苹果式滚动展开） ============ -->
+<section class="hero" id="hero">
+  <div class="hero__stage">
+    <div class="hero__copy">
+      <p class="eyebrow">ECUPL · Smart Learning &amp; Simulation Platform</p>
+      <h1 class="hero__title">
+        <span class="hero__school">华东政法大学</span>
+        <span class="hero__name">智能学习和仿真实训平台</span>
+      </h1>
+      <p class="hero__sub">笃行致知，明德崇法。在百年校园里，遇见未来学习。</p>
+      <div class="hero__cta">
+        <a class="btn btn--red" href="#login" data-open-login>统一身份认证登录</a>
+        <a class="link-arrow" href="#modules">探索四大板块</a>
+      </div>
+    </div>
+
+    <figure class="hero__media" id="heroMedia">
+      <div class="hero__slides" id="heroSlides">
+        <div class="hero__slide is-active" data-title="长宁校区 · 韬奋楼" data-en="Changning Campus · Taofen Hall · Built 1895">
+          <img src="assets/photos/taofen_courtyard.jpg" alt="华东政法大学长宁校区韬奋楼" style="object-position:50% 56%" />
+        </div>
+        <div class="hero__slide" data-title="长宁校区 · 格致楼" data-en="Changning Campus · Gezhi Hall · Heritage Architecture">
+          <img src="assets/photos/gezhi.jpg" alt="华东政法大学长宁校区格致楼" style="object-position:50% 48%" />
+        </div>
+        <div class="hero__slide" data-title="松江校区 · 明珠楼与钟楼" data-en="Songjiang Campus · Mingzhu Library &amp; Bell Tower">
+          <img src="assets/photos/songjiang_library.jpg" alt="华东政法大学松江校区明珠楼与钟楼" style="object-position:50% 46%" />
+        </div>
+      </div>
+
+      <figcaption class="hero__caption">
+        <span id="heroCapZh">长宁校区 · 韬奋楼</span>
+        <span class="hero__caption-en" id="heroCapEn">Changning Campus · Taofen Hall · Built 1895</span>
+      </figcaption>
+
+      <div class="hero__tabs" id="heroTabs" role="tablist" aria-label="切换首屏校园影像">
+        <button class="hero__tab is-active" type="button" role="tab" aria-selected="true" data-slide="0">
+          <span>01 韬奋楼</span><i></i>
+        </button>
+        <button class="hero__tab" type="button" role="tab" aria-selected="false" data-slide="1">
+          <span>02 格致楼</span><i></i>
+        </button>
+        <button class="hero__tab" type="button" role="tab" aria-selected="false" data-slide="2">
+          <span>03 明珠楼</span><i></i>
+        </button>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 高校门户快捷通道（清华 / 北大门户实用骨架） ============ -->
+<section class="quick" aria-label="平台快捷通道">
+  <div class="container">
+    <div class="quick__dock" data-reveal>
+      <a class="quick__item" href="#login" data-open-login>
+        <span class="quick__icon"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M8 9.5h8M8 13.5h5"/></svg></span>
+        <span class="quick__meta"><strong>我的学习空间</strong><small>在修课程 · 学情档案</small></span>
+        <span class="quick__arr">›</span>
+      </a>
+      <button class="quick__item" type="button" data-open-search="民法典">
+        <span class="quick__icon"><svg viewBox="0 0 24 24"><path d="M5 4.5h11a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2z"/><path d="M9 9h5M9 13h4"/></svg></span>
+        <span class="quick__meta"><strong>法规与判例检索</strong><small>12,000+ 文献即搜即得</small></span>
+        <span class="quick__arr">›</span>
+      </button>
+      <a class="quick__item" href="#modules" data-go-module="1">
+        <span class="quick__icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 4.8L19 10l-4.8 2.2L12 17l-2.2-4.8L5 10l4.8-2.2z"/><path d="M18.5 16.5l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg></span>
+        <span class="quick__meta"><strong>AI 獬豸学伴</strong><small>知识图谱 · 伴随式答疑</small></span>
+        <span class="quick__arr">›</span>
+      </a>
+      <a class="quick__item" href="#simulation">
+        <span class="quick__icon"><svg viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M4.5 8h15"/><path d="M7 8l-2.5 5a2.5 2.5 0 0 0 5 0zM17 8l-2.5 5a2.5 2.5 0 0 0 5 0z"/></svg></span>
+        <span class="quick__meta"><strong>模拟法庭预约</strong><small>今日开放 12 间实训室</small></span>
+        <span class="quick__arr">›</span>
+      </a>
+      <a class="quick__item" href="#modules" data-go-module="2">
+        <span class="quick__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="5"/><path d="M9 14l-1.5 6.5L12 18l4.5 2.5L15 14"/></svg></span>
+        <span class="quick__meta"><strong>微专业与证书</strong><small>24 个前沿方向 · 电子签章</small></span>
+        <span class="quick__arr">›</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 理念陈述（滚动逐字点亮） ============ -->
+<section class="statement" id="statement">
+  <div class="container">
+    <p class="eyebrow eyebrow--center">关于平台 · Vision</p>
+    <p class="statement__text" id="statementText">星霜荏苒，居诸不息。当「<em>笃行致知，明德崇法</em>」的校训遇见数智浪潮，一个融学习资源、数智课程、微专业与模拟实训于一体的未来学习中心，在这里徐徐展开。</p>
+    <div class="pillars" data-reveal>
+      <div class="pillar"><span class="pillar__title">师生一体</span><span class="pillar__desc">同步赋能学生成才与教师发展</span></div>
+      <div class="pillar"><span class="pillar__title">本研一体</span><span class="pillar__desc">贯通本科与研究生培养路径</span></div>
+      <div class="pillar"><span class="pillar__title">学训一体</span><span class="pillar__desc">理论学习与实践实训无缝衔接</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 四大板块（Apple 式左侧固定叙事 + 右侧滚动切换舞台） ============ -->
+<section class="modules" id="modules">
+  <div class="container">
+    <div class="modules__track" id="modulesTrack">
+      <div class="modules__sticky">
+        <!-- 左侧：标题 + 01–04 进度手风琴 -->
+        <div class="m-left">
+          <div class="m-head">
+            <p class="eyebrow">四大板块 · Architecture</p>
+            <h2 class="section-title">一个平台，<br />完整的学习闭环。</h2>
+            <p class="m-head__sub">随滚动逐层展开，亦可点击任一板块直接切换。</p>
+          </div>
+
+          <div class="m-list" id="mList" role="tablist" aria-label="四大核心功能板块">
+            <!-- 01 -->
+            <div class="m-item is-active" data-idx="0" tabindex="0" role="tab" aria-selected="true">
+              <span class="m-item__rail"><i id="mFill0"></i></span>
+              <div class="m-item__top">
+                <span class="m-item__num">01</span>
+                <span class="m-item__icon"><svg viewBox="0 0 28 28"><path d="M5 6.5c3.2-1.1 6-1 8.8.9v14.8c-2.8-1.8-5.6-2-8.8-.9z"/><path d="M23 6.5c-3.2-1.1-6-1-8.8.9v14.8c2.8-1.8 5.6-2 8.8-.9z"/></svg></span>
+                <div class="m-item__titles">
+                  <h3>学习资源</h3>
+                  <span>Learning Resources · 法规、案例与文献库</span>
+                </div>
+              </div>
+              <div class="m-item__detail">
+                <p>聚合国家法律法规、指导性案例、中外核心期刊与庭审影像，支持法条沿革对比与语义智能检索。</p>
+                <ul class="m-tags"><li>法规库</li><li>案例库</li><li>文献库</li><li>智能检索</li></ul>
+              </div>
+            </div>
+
+            <!-- 02 -->
+            <div class="m-item" data-idx="1" tabindex="0" role="tab" aria-selected="false">
+              <span class="m-item__rail"><i id="mFill1"></i></span>
+              <div class="m-item__top">
+                <span class="m-item__num">02</span>
+                <span class="m-item__icon"><svg viewBox="0 0 28 28"><rect x="4" y="6" width="20" height="13.5" rx="2.2"/><path d="M12.2 10.2v5.2l4.4-2.6z"/><path d="M9.5 23h9"/></svg></span>
+                <div class="m-item__titles">
+                  <h3>数智课程</h3>
+                  <span>Digital Courses · 精品课程与 AI 知识图谱</span>
+                </div>
+              </div>
+              <div class="m-item__detail">
+                <p>国家级一流课程领衔，学科知识图谱串联核心概念，AI 学伴全天候伴学答疑与学情追踪。</p>
+                <ul class="m-tags"><li>一流精品课</li><li>知识图谱</li><li>AI 学伴</li><li>学情诊断</li></ul>
+              </div>
+            </div>
+
+            <!-- 03 -->
+            <div class="m-item" data-idx="2" tabindex="0" role="tab" aria-selected="false">
+              <span class="m-item__rail"><i id="mFill2"></i></span>
+              <div class="m-item__top">
+                <span class="m-item__num">03</span>
+                <span class="m-item__icon"><svg viewBox="0 0 28 28"><circle cx="14" cy="10.5" r="5.5"/><path d="M10.5 15.2L8.8 23.5l5.2-2.6 5.2 2.6-1.7-8.3"/></svg></span>
+                <div class="m-item__titles">
+                  <h3>微专业</h3>
+                  <span>Micro-Majors · 跨学科进阶与能力认证</span>
+                </div>
+              </div>
+              <div class="m-item__detail">
+                <p>聚焦数据法学、涉外法治、知识产权等战略急需领域，模块化修读并颁发数字化微专业证书。</p>
+                <ul class="m-tags"><li>数据法学</li><li>涉外法治</li><li>知识产权</li><li>微证书</li></ul>
+              </div>
+            </div>
+
+            <!-- 04 -->
+            <div class="m-item" data-idx="3" tabindex="0" role="tab" aria-selected="false">
+              <span class="m-item__rail"><i id="mFill3"></i></span>
+              <div class="m-item__top">
+                <span class="m-item__num">04</span>
+                <span class="m-item__icon"><svg viewBox="0 0 28 28"><path d="M14 4.5v18.5M9 23h10M5.5 8h17"/><path d="M8 8l-3.2 6.8a3.2 3.2 0 0 0 6.4 0z"/><path d="M20 8l-3.2 6.8a3.2 3.2 0 0 0 6.4 0z"/></svg></span>
+                <div class="m-item__titles">
+                  <h3>模拟实训</h3>
+                  <span>Simulation Training · 智慧模拟法庭与虚拟仿真</span>
+                </div>
+              </div>
+              <div class="m-item__detail">
+                <p>依托智慧模拟法庭、涉外仲裁仿真舱与 AI 案例推演，在高度还原的司法情境中锤炼实务本领。</p>
+                <ul class="m-tags"><li>模拟法庭</li><li>虚拟仿真</li><li>案例推演</li><li>智能评议</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧：校园实景 + 玻璃拟态功能卡片舞台 -->
+        <div class="m-stage" id="mStage">
+          <!-- Slide 01 -->
+          <article class="m-slide is-active" data-slide="0">
+            <img class="m-slide__bg" src="assets/photos/corridor.jpg" alt="长宁校区红砖回廊" style="object-position:50% 58%" data-parallax />
+            <div class="m-slide__shade"></div>
+            <span class="m-slide__loc">01 · 学习资源　|　长宁校区历史回廊</span>
+            <div class="m-widget">
+              <div class="m-widget__head">
+                <span class="m-widget__badge">智能文献中枢</span>
+                <span class="m-widget__meta">语义级法条案例联查</span>
+              </div>
+              <h4>《民法典》合同编通则司法解释与指导案例关联谱系</h4>
+              <div class="m-widget__pills">
+                <span>法条沿革比对</span><span>裁判要旨提炼</span><span>中外文献互引</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 02 -->
+          <article class="m-slide" data-slide="1">
+            <img class="m-slide__bg" src="assets/photos/songjiang_library.jpg" alt="松江校区明珠楼" style="object-position:55% 48%" data-parallax />
+            <div class="m-slide__shade"></div>
+            <span class="m-slide__loc">02 · 数智课程　|　松江校区明珠楼</span>
+            <div class="m-widget">
+              <div class="m-widget__head">
+                <span class="m-widget__badge">AI 知识图谱伴学</span>
+                <span class="m-widget__meta">章节掌握度 84%</span>
+              </div>
+              <h4>国家级一流课程 · 刑法学总论（数智增强版）</h4>
+              <div class="m-widget__bar"><i style="width:84%"></i></div>
+              <div class="m-widget__pills">
+                <span>168 个核心知识节点</span><span>AI 助教即时释疑</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 03 -->
+          <article class="m-slide" data-slide="2">
+            <img class="m-slide__bg" src="assets/photos/songjiang_axis.jpg" alt="松江校区中轴建筑群" style="object-position:50% 42%" data-parallax />
+            <div class="m-slide__shade"></div>
+            <span class="m-slide__loc">03 · 微专业　|　松江校区学术中轴</span>
+            <div class="m-widget">
+              <div class="m-widget__head">
+                <span class="m-widget__badge">跨学科微专业</span>
+                <span class="m-widget__meta">模块化能力认证</span>
+              </div>
+              <h4>「数据法学与人工智能治理」微专业修读路径</h4>
+              <div class="m-widget__pills">
+                <span>数据合规实务</span><span>算法伦理规制</span><span>跨境数据流动</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 04 -->
+          <article class="m-slide" data-slide="3">
+            <img class="m-slide__bg" src="assets/photos/chongfa.jpg" alt="松江校区崇法楼与獬豸" style="object-position:42% 52%" data-parallax />
+            <div class="m-slide__shade"></div>
+            <span class="m-slide__loc">04 · 模拟实训　|　松江校区崇法楼 · 獬豸</span>
+            <div class="m-widget">
+              <div class="m-widget__head">
+                <span class="m-widget__badge">虚拟仿真实训</span>
+                <span class="m-widget__meta">多智能体实时对抗</span>
+              </div>
+              <h4>智慧模拟法庭 · 涉外商事仲裁与物证勘查仿真</h4>
+              <div class="m-widget__pills">
+                <span>全流程庭审演练</span><span>证据链推演</span><span>AI 量分评议</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats" data-reveal>
+      <div class="stat"><span class="stat__num" data-count="12000">12,000</span><span class="stat__plus">+</span><span class="stat__label">学习资源</span></div>
+      <div class="stat"><span class="stat__num" data-count="860">860</span><span class="stat__label">数智课程</span></div>
+      <div class="stat"><span class="stat__num" data-count="24">24</span><span class="stat__label">微专业方向</span></div>
+      <div class="stat"><span class="stat__num" data-count="36">36</span><span class="stat__label">仿真实训场景</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 模拟实训重点展示 ============ -->
+<section class="sim" id="simulation">
+  <div class="container sim__grid">
+    <div class="sim__copy" data-reveal>
+      <p class="eyebrow">模拟实训 · Simulation</p>
+      <h2 class="section-title">走进智慧模拟法庭。</h2>
+      <p class="section-sub">以真实判例为蓝本，AI 扮演庭审各方角色，让每一次辩论都如临其境，每一次陈词都有据可评。</p>
+      <ul class="features">
+        <li>
+          <span class="features__icon"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/><path d="M20.2 18.2L22 20"/></svg></span>
+          <div><strong>AI 案例推演</strong><span>海量判例驱动，自动生成争议焦点与证据链</span></div>
+        </li>
+        <li>
+          <span class="features__icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M4 7h16"/><path d="M6.5 7l-3 6a3 3 0 0 0 6 0zM17.5 7l-3 6a3 3 0 0 0 6 0z"/></svg></span>
+          <div><strong>沉浸式庭审</strong><span>自选审判、代理或书记角色，完整经历庭审程序</span></div>
+        </li>
+        <li>
+          <span class="features__icon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+          <div><strong>智能评议反馈</strong><span>从法律适用到程序规范，多维度即时量化评估</span></div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- 交互式模拟法庭界面示意 -->
+    <div class="court" data-reveal>
+      <div class="court__bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="court__bar-title">智慧模拟法庭 · 第三审判庭</span>
+        <span class="live"><i></i>庭审进行中</span>
+      </div>
+      <div class="court__body">
+        <div class="court__main">
+          <div class="case">
+            <span class="case__tag">民事 · 合同纠纷</span>
+            <h4>某科技公司诉某数据公司许可合同纠纷案</h4>
+          </div>
+          <ol class="steps" id="steps">
+            <li class="done" data-step="0"><span></span>开庭准备</li>
+            <li class="done" data-step="1"><span></span>法庭调查</li>
+            <li class="current" data-step="2"><span></span>法庭辩论</li>
+            <li data-step="3"><span></span>最后陈述</li>
+            <li data-step="4"><span></span>评议宣判</li>
+          </ol>
+          <div class="transcript" id="transcript">
+            <div class="msg">
+              <span class="msg__role">审判长 · AI</span>
+              <p>下面进入法庭辩论阶段。请原告代理人围绕争议焦点发表辩论意见。</p>
+            </div>
+            <div class="msg msg--me">
+              <span class="msg__role">原告代理人 · 你</span>
+              <p>依据《民法典》第五百七十七条，被告超出约定范围使用数据，构成违约，应当承担继续履行、赔偿损失等责任……</p>
+            </div>
+          </div>
+        </div>
+        <aside class="court__side">
+          <p class="side__label">参演角色（可切换）</p>
+          <div class="roles" id="roles">
+            <button type="button" data-score="94" data-b1="95%" data-b2="93%" data-b3="94%">审判长</button>
+            <button type="button" class="on" data-score="92" data-b1="94%" data-b2="90%" data-b3="88%">原告代理人</button>
+            <button type="button" data-score="90" data-b1="91%" data-b2="92%" data-b3="87%">被告代理人</button>
+            <button type="button" data-score="95" data-b1="93%" data-b2="94%" data-b3="97%">书记员</button>
+          </div>
+          <p class="side__label">AI 实时评议</p>
+          <div class="score"><span class="score__num" id="courtScore">92</span><span class="score__unit">/ 100</span></div>
+          <div class="bars" id="courtBars">
+            <div class="bar"><span>法律适用</span><i style="--v:94%"></i></div>
+            <div class="bar"><span>逻辑论证</span><i style="--v:90%"></i></div>
+            <div class="bar"><span>程序规范</span><i style="--v:88%"></i></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 平台动态与教务通知（清华 / 北大官网新闻通知范式） ============ -->
+<section class="updates" id="updates">
+  <div class="container">
+    <div class="updates__head" data-reveal>
+      <div>
+        <p class="eyebrow">平台动态 · Updates &amp; Notices</p>
+        <h2 class="section-title">教学动态与实训通知。</h2>
+      </div>
+      <div class="updates__tabs" id="noticeTabs" role="tablist" aria-label="筛选通知类别">
+        <button class="is-on" type="button" data-cat="all">全部</button>
+        <button type="button" data-cat="course">数智课程</button>
+        <button type="button" data-cat="sim">模拟实训</button>
+        <button type="button" data-cat="micro">微专业</button>
+      </div>
+    </div>
+
+    <div class="updates__grid" data-reveal>
+      <article class="spotlight">
+        <div class="spotlight__img">
+          <img src="assets/photos/president_house.jpg" alt="华东政法大学校园历史建筑" style="object-position:50% 42%" data-parallax />
+          <span class="spotlight__tag">专题聚焦</span>
+        </div>
+        <div class="spotlight__body">
+          <time class="spotlight__date">2026 · 秋季学期</time>
+          <h3>「人工智能与数字法治」微专业与虚拟仿真实训课程群全面开放修读</h3>
+          <p>立足师生一体、本研一体、学训一体，本学期新增 8 项沉浸式司法实训项目与跨学科知识图谱课程，面向全校本科生与研究生开放选修。</p>
+          <a class="link-arrow link-arrow--sm" href="#login" data-open-login>登录查看选课方案</a>
+        </div>
+      </article>
+
+      <ul class="notices" id="noticeList">
+        <li class="notice" data-cat="sim">
+          <div class="notice__date"><b>28</b><span>2026.11</span></div>
+          <div class="notice__main">
+            <span class="notice__badge">模拟实训</span>
+            <h4>关于开放松江、长宁两校区「智慧模拟法庭」期末实训预约的通知</h4>
+            <p>支持线上 AI 预演与线下智慧庭审室联动，各学院师生可通过统一身份认证在线预约时段。</p>
+          </div>
+          <span class="notice__arr">›</span>
+        </li>
+        <li class="notice" data-cat="micro">
+          <div class="notice__date"><b>21</b><span>2026.11</span></div>
+          <div class="notice__main">
+            <span class="notice__badge">微专业</span>
+            <h4>数据法学、涉外法治等微专业新一批课程上线及修读学分认定说明</h4>
+            <p>完成全部模块修读并通过实训考核者，可在线申领学校电子签章微专业证书。</p>
+          </div>
+          <span class="notice__arr">›</span>
+        </li>
+        <li class="notice" data-cat="course">
+          <div class="notice__date"><b>14</b><span>2026.11</span></div>
+          <div class="notice__main">
+            <span class="notice__badge">数智课程</span>
+            <h4>首批 30 门核心法学课程完成「AI 知识图谱与伴学助教」升级</h4>
+            <p>覆盖民法学、刑法学、宪法学、国际法等主干课程，支持法条—案例—知识点三维联查。</p>
+          </div>
+          <span class="notice__arr">›</span>
+        </li>
+        <li class="notice" data-cat="course">
+          <div class="notice__date"><b>05</b><span>2026.11</span></div>
+          <div class="notice__main">
+            <span class="notice__badge">教师发展</span>
+            <h4>面向全校教师举办「数智课程建设与虚拟仿真教学设计」工作坊</h4>
+            <p>助力教师高效构建课程知识库、实训剧本与自动化评议量表，推动教研相长。</p>
+          </div>
+          <span class="notice__arr">›</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 数智历程 + 校园影像（支持点击展开建筑志灯箱） ============ -->
+<section class="campus" id="campus">
+  <div class="container">
+    <div class="section-head section-head--center" data-reveal>
+      <p class="eyebrow eyebrow--center">数智历程 · Heritage</p>
+      <h2 class="section-title">百年校园，一脉相承。</h2>
+      <p class="section-sub">从苏州河畔的红砖回廊，到松江校区的明珠钟楼，学习的形态在变，求索的精神不变。</p>
+    </div>
+
+    <ol class="timeline" data-reveal>
+      <li><span class="timeline__year">1879</span><span class="timeline__text">圣约翰书院始建于苏州河畔，韬奋楼等近代历史建筑留存至今</span></li>
+      <li><span class="timeline__year">1952</span><span class="timeline__text">华东政法学院成立，成为新中国首批高等政法院校之一</span></li>
+      <li><span class="timeline__year">2007</span><span class="timeline__text">更名为华东政法大学，长宁、松江两校区协同育人</span></li>
+      <li class="is-now"><span class="timeline__year">今天</span><span class="timeline__text">智能学习和仿真实训平台启航，迈入数智法治教育新阶段</span></li>
+    </ol>
+  </div>
+
+  <div class="gallery-wrap" data-reveal>
+    <div class="gallery" id="gallery">
+      <figure class="shot shot--wide" tabindex="0" data-story="格致楼位于长宁校区苏州河畔，建于 1899 年，中西合璧的砖木拱廊见证了逾百年的学术传承。">
+        <img src="assets/photos/gezhi.jpg" alt="长宁校区格致楼" />
+        <span class="shot__zoom" aria-hidden="true">+</span>
+        <figcaption><b>格致楼</b><span>长宁校区 · 1899</span></figcaption>
+      </figure>
+      <figure class="shot shot--tall" tabindex="0" data-story="韬奋楼原名怀施堂，建于 1895 年，其标志性的四角钟楼是华政百年文脉与精神坐标。">
+        <img src="assets/photos/clock_tower.jpg" alt="长宁校区韬奋楼钟楼" />
+        <span class="shot__zoom" aria-hidden="true">+</span>
+        <figcaption><b>韬奋楼钟楼</b><span>长宁校区 · 1895</span></figcaption>
+      </figure>
+      <figure class="shot shot--wide" tabindex="0" data-story="崇法楼坐落于松江校区，门前石雕神兽「獬豸」象征明辨是非、守护公平正义的法治精神。">
+        <img src="assets/photos/chongfa.jpg" alt="松江校区崇法楼与獬豸" />
+        <span class="shot__zoom" aria-hidden="true">+</span>
+        <figcaption><b>崇法楼与獬豸</b><span>松江校区 · 明德崇法</span></figcaption>
+      </figure>
+      <figure class="shot shot--tall" tabindex="0" data-story="松江校区明珠楼钟楼高耸于校园中轴水系之畔，红砖尖顶与馆藏书香辉映着当代华政学子的求知岁月。">
+        <img src="assets/photos/bell_tower.jpg" alt="松江校区明珠楼钟楼" />
+        <span class="shot__zoom" aria-hidden="true">+</span>
+        <figcaption><b>明珠楼钟楼</b><span>松江校区 · 图书馆</span></figcaption>
+      </figure>
+      <figure class="shot shot--wide" tabindex="0" data-story="长宁校区小白楼素雅端庄，白墙红柱掩映于绿荫之间，承载着深厚的人文底蕴。">
+        <img src="assets/photos/xiaobailou.jpg" alt="长宁校区小白楼" />
+        <span class="shot__zoom" aria-hidden="true">+</span>
+        <figcaption><b>小白楼</b><span>长宁校区 · 历史建筑群</span></figcaption>
+      </figure>
+      <figure class="shot shot--wide" tabindex="0" data-story="松江校区延续红砖哥特与海派学院建筑风貌，现代数智教学空间与古典书院格局在此交融。">
+        <img src="assets/photos/songjiang_hall.jpg" alt="松江校区红砖学府" />
+        <span class="shot__zoom" aria-hidden="true">+</span>
+        <figcaption><b>红砖学府</b><span>松江校区 · 教学楼群</span></figcaption>
+      </figure>
+    </div>
+    <div class="gallery__ctrl container">
+      <span class="gallery__hint">左右拖动浏览，点击任一影像可展开「校园建筑志」</span>
+      <div>
+        <button class="round-btn" id="gPrev" type="button" aria-label="上一张"><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+        <button class="round-btn" id="gNext" type="button" aria-label="下一张"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 统一身份认证区（保留页面完整门户架构） ============ -->
+<section class="login" id="login">
+  <div class="container login__grid">
+    <div class="login__visual" data-reveal>
+      <img src="assets/photos/tree.jpg" alt="长宁校区百年古树" data-parallax />
+      <div class="login__motto"><span>笃行致知</span><span>明德崇法</span></div>
+    </div>
+
+    <div class="login__panel" data-reveal>
+      <p class="eyebrow">统一身份认证 · Unified Access</p>
+      <h2 class="section-title section-title--sm">一次认证，畅行全平台。</h2>
+
+      <div class="card" data-auth-widget>
+        <div class="segment">
+          <span class="segment__thumb"></span>
+          <button type="button" class="on" data-label="学号">学生</button>
+          <button type="button" data-label="工号">教师</button>
+          <button type="button" data-label="手机号">校外访客</button>
+        </div>
+
+        <div class="card__views">
+          <form class="view view--form is-on" onsubmit="return false">
+            <label class="field">
+              <span class="field__label" data-role-label>学号</span>
+              <input type="text" placeholder="请输入学号" data-role-input />
+            </label>
+            <label class="field">
+              <span class="field__label">密码</span>
+              <input type="password" placeholder="请输入统一身份认证密码" />
+            </label>
+            <div class="card__row">
+              <label class="check"><input type="checkbox" checked /><span></span>7 天内免登录</label>
+              <a href="#login" class="muted-link">忘记密码？</a>
+            </div>
+            <button type="submit" class="btn btn--red btn--block">统一身份认证登录</button>
+            <button type="button" class="btn btn--ghost btn--block" data-to-qr>
+              <svg class="btn__icon" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>
+              「华政一网通」扫码登录
+            </button>
+          </form>
+
+          <div class="view view--qr">
+            <div class="qr" aria-hidden="true"></div>
+            <p>请使用「华政一网通」或企业微信扫码登录</p>
+            <button type="button" class="link-arrow link-arrow--back" data-to-form>返回账号密码登录</button>
+          </div>
+        </div>
+
+        <p class="secure">
+          <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          对接学校统一身份认证中心 · TLS 全程加密传输
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 页脚 ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <img class="footer__logo" src="assets/lockup.svg" alt="华东政法大学" />
+      <p class="footer__motto">笃行致知 · 明德崇法</p>
+    </div>
+    <div class="footer__cols">
+      <div><h5>四大板块</h5><a href="#modules" data-go-module="0">学习资源</a><a href="#modules" data-go-module="1">数智课程</a><a href="#modules" data-go-module="2">微专业</a><a href="#simulation">模拟实训</a></div>
+      <div><h5>平台服务</h5><a href="#updates">教务与实训通知</a><a href="#login" data-open-login>统一身份认证</a><a href="#top" data-open-search="">全局资源检索</a></div>
+      <div><h5>长宁校区</h5><p>上海市长宁区万航渡路 1575 号</p><p class="footer__sub">邮政编码：200042</p></div>
+      <div><h5>松江校区</h5><p>上海市松江区龙源路 555 号</p><p class="footer__sub">邮政编码：201620</p></div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 华东政法大学 · 智能学习和仿真实训平台</span>
+      <span>校园图片来源：Wikimedia Commons（CC BY / CC BY-SA）</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ 弹窗 1：Apple 式居中统一身份认证面板 ============ -->
+<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle" aria-hidden="true">
+  <div class="modal__backdrop" data-close-modal></div>
+  <div class="modal__sheet modal__sheet--login">
+    <button class="modal__close" type="button" aria-label="关闭登录窗口" data-close-modal>
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="modal__brand">
+      <img src="assets/emblem.svg" alt="华东政法大学校徽" />
+      <div>
+        <span class="modal__eyebrow">华东政法大学 · 统一身份认证</span>
+        <h3 id="loginModalTitle">登录智能学习和仿真实训平台</h3>
+      </div>
+    </div>
+
+    <div class="card card--flat" data-auth-widget>
+      <div class="segment">
+        <span class="segment__thumb"></span>
+        <button type="button" class="on" data-label="学号">学生</button>
+        <button type="button" data-label="工号">教师</button>
+        <button type="button" data-label="手机号">校外访客</button>
+      </div>
+      <div class="card__views">
+        <form class="view view--form is-on" onsubmit="return false">
+          <label class="field">
+            <span class="field__label" data-role-label>学号</span>
+            <input type="text" placeholder="请输入学号" data-role-input />
+          </label>
+          <label class="field">
+            <span class="field__label">密码</span>
+            <input type="password" placeholder="请输入统一身份认证密码" />
+          </label>
+          <div class="card__row">
+            <label class="check"><input type="checkbox" checked /><span></span>7 天内免登录</label>
+            <a href="#login" class="muted-link" data-close-modal>前往帮助说明</a>
+          </div>
+          <button type="submit" class="btn btn--red btn--block">安全登录</button>
+          <button type="button" class="btn btn--ghost btn--block" data-to-qr>
+            <svg class="btn__icon" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>
+            扫码快捷登录
+          </button>
+        </form>
+        <div class="view view--qr">
+          <div class="qr" aria-hidden="true"></div>
+          <p>请使用「华政一网通」App 扫描二维码</p>
+          <button type="button" class="link-arrow link-arrow--back" data-to-form>返回账号密码登录</button>
+        </div>
+      </div>
+      <p class="secure">
+        <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        学校信息办安全认证 · 按 Esc 键可随时关闭
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 弹窗 2：Spotlight 全局检索面板（Ctrl+K） ============ -->
+<div class="modal" id="searchModal" role="dialog" aria-modal="true" aria-label="全局资源检索" aria-hidden="true">
+  <div class="modal__backdrop" data-close-modal></div>
+  <div class="modal__sheet modal__sheet--search">
+    <div class="sp-bar">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="searchInput" type="text" placeholder="检索法律法规、数智课程、微专业或实训场景…" autocomplete="off" />
+      <kbd data-close-modal>ESC</kbd>
+    </div>
+    <div class="sp-tags" id="spQuickTags">
+      <span>热门检索：</span>
+      <button type="button" data-q="民法典">《民法典》解释</button>
+      <button type="button" data-q="数据法学">数据法学微专业</button>
+      <button type="button" data-q="模拟法庭">智慧模拟法庭</button>
+      <button type="button" data-q="涉外法治">涉外法治课程</button>
+    </div>
+    <ul class="sp-list" id="searchResults"></ul>
+  </div>
+</div>
+
+<!-- ============ 弹窗 3：校园建筑志影像灯箱 ============ -->
+<div class="modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="校园影像预览" aria-hidden="true">
+  <div class="modal__backdrop modal__backdrop--dark" data-close-modal></div>
+  <div class="lightbox">
+    <button class="lightbox__close" type="button" aria-label="关闭预览" data-close-modal>
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="lightbox__frame">
+      <img id="lbImg" src="assets/photos/gezhi.jpg" alt="" />
+    </div>
+    <div class="lightbox__bar">
+      <div class="lightbox__meta">
+        <span id="lbSub">长宁校区 · 1899</span>
+        <h3 id="lbTitle">格致楼</h3>
+        <p id="lbStory"></p>
+      </div>
+      <div class="lightbox__nav">
+        <button class="round-btn round-btn--dark" id="lbPrev" type="button" aria-label="上一张"><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+        <button class="round-btn round-btn--dark" id="lbNext" type="button" aria-label="下一张"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
