@@ -6,72 +6,7 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
   /* =========================================================
-     1. 阻尼惯性平滑滚动（Apple / Framer 级丝滑滚轮手感）
-     ========================================================= */
-  let currentY = scrollY;
-  let targetY = scrollY;
-  let rafId = 0;
-  let lastT = 0;
-
-  const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - innerHeight);
-
-  const stepSmooth = (now) => {
-    const dt = Math.min(0.05, (now - (lastT || now)) / 1000) || 0.016;
-    lastT = now;
-    targetY = clamp(targetY, 0, maxScroll());
-    const diff = targetY - currentY;
-    if (Math.abs(diff) > 0.45) {
-      const k = 1 - Math.exp(-10.5 * dt);
-      currentY += diff * k;
-      scrollTo(0, currentY);
-      rafId = requestAnimationFrame(stepSmooth);
-    } else {
-      currentY = targetY;
-      scrollTo(0, targetY);
-      rafId = 0;
-      lastT = 0;
-    }
-  };
-
-  const kickSmooth = () => {
-    if (!rafId) {
-      lastT = performance.now();
-      rafId = requestAnimationFrame(stepSmooth);
-    }
-  };
-
-  const smoothScrollTo = (y) => {
-    const dest = clamp(y, 0, maxScroll());
-    if (isExport || reducedMotion) {
-      scrollTo(0, dest);
-      currentY = targetY = dest;
-      return;
-    }
-    if (!rafId) currentY = scrollY;
-    targetY = dest;
-    kickSmooth();
-  };
-
-  if (!isExport && !reducedMotion) {
-    addEventListener('wheel', (e) => {
-      if (e.ctrlKey || document.body.classList.contains('modal-lock')) return;
-      if (e.target.closest('.sp-list, .gallery')) return;
-      // 仅拦截纵向滚动为主的操作
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      e.preventDefault();
-      if (!rafId) currentY = targetY = scrollY;
-      const mult = e.deltaMode === 1 ? 36 : e.deltaMode === 2 ? innerHeight * 0.85 : 1;
-      targetY = clamp(targetY + e.deltaY * mult * 0.92, 0, maxScroll());
-      kickSmooth();
-    }, { passive: false });
-
-    addEventListener('scroll', () => {
-      if (!rafId) currentY = targetY = scrollY;
-    }, { passive: true });
-  }
-
-  /* =========================================================
-     2. 导航毛玻璃 + 顶部进度线 + Apple 式二级展开菜单
+     1. 导航顶部进度细线 + 展开二级菜单（无任何滚轮劫持，原生丝滑）
      ========================================================= */
   const nav = $('#nav');
   const progressBar = $('#scrollProgress');
@@ -109,25 +44,27 @@
   $$('#megaMenu a').forEach((a) => a.addEventListener('click', () => closeMega(0)));
 
   /* =========================================================
-     3. 首屏校园慢轮播（北大风范） + 滚动展开（Apple 风范）
+     2. 首屏校园慢轮播（北大式画卷，鼠标移上即暂停）
      ========================================================= */
-  const hero = $('#hero');
+  const heroMedia = $('#heroMedia');
   const heroSlides = $$('.hero__slide');
   const heroTabs = $$('.hero__tab');
   const heroCap = $('.hero__caption');
   const heroCapZh = $('#heroCapZh');
   const heroCapEn = $('#heroCapEn');
   let heroIdx = 0;
-  let heroTimer = 0;
+  let heroPaused = false;
+  let heroElapsed = 0;
+  let heroLastT = performance.now();
 
   const setHeroSlide = (idx) => {
     heroIdx = (idx + heroSlides.length) % heroSlides.length;
+    heroElapsed = 0;
     heroSlides.forEach((s, i) => s.classList.toggle('is-active', i === heroIdx));
     heroTabs.forEach((t, i) => {
       const on = i === heroIdx;
       t.classList.toggle('is-active', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
-      // 重置进度条动画
       const bar = $('i', t);
       if (bar && on) {
         bar.style.animation = 'none';
@@ -142,37 +79,29 @@
         heroCapZh.textContent = active.dataset.title || '';
         heroCapEn.textContent = active.dataset.en || '';
         heroCap.classList.remove('is-switching');
-      }, 180);
+      }, 170);
     }
   };
 
-  const startHeroAuto = () => {
-    if (isExport || reducedMotion) return;
-    clearInterval(heroTimer);
-    heroTimer = setInterval(() => {
-      if (scrollY < innerHeight * 1.2 && !document.hidden) {
-        setHeroSlide(heroIdx + 1);
-      }
-    }, 6000);
-  };
-
+  heroMedia?.addEventListener('mouseenter', () => { heroPaused = true; });
+  heroMedia?.addEventListener('mouseleave', () => { heroPaused = false; heroLastT = performance.now(); });
   heroTabs.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      setHeroSlide(+btn.dataset.slide);
-      startHeroAuto();
-    });
+    btn.addEventListener('click', () => setHeroSlide(+btn.dataset.slide));
   });
-  startHeroAuto();
 
-  const updateHeroProgress = () => {
-    if (isExport) return;
-    const total = hero.offsetHeight - innerHeight;
-    const p = clamp(-hero.getBoundingClientRect().top / (total * 0.82), 0, 1);
-    hero.style.setProperty('--p', p.toFixed(4));
-  };
+  if (!isExport && !reducedMotion) {
+    setInterval(() => {
+      const now = performance.now();
+      if (!heroPaused && !document.hidden && scrollY < innerHeight) {
+        heroElapsed += now - heroLastT;
+        if (heroElapsed >= 6000) setHeroSlide(heroIdx + 1);
+      }
+      heroLastT = now;
+    }, 200);
+  }
 
   /* =========================================================
-     4. 理念陈述文字逐字点亮
+     3. 理念陈述文字逐字点亮
      ========================================================= */
   const statementText = $('#statementText');
   const wrapChars = (node) => {
@@ -195,97 +124,85 @@
   const updateStatementLight = () => {
     if (isExport || !statementText) return;
     const r = statementText.getBoundingClientRect();
-    const start = innerHeight * 0.86;
-    const end = innerHeight * 0.34;
-    const p = clamp((start - r.top) / (start - end + r.height * 0.55), 0, 1);
+    const start = innerHeight * 0.88;
+    const end = innerHeight * 0.36;
+    const p = clamp((start - r.top) / (start - end + r.height * 0.5), 0, 1);
     const n = Math.round(p * chars.length);
     chars.forEach((c, i) => c.classList.toggle('lit', i < n));
   };
 
   /* =========================================================
-     5. 四大板块：Apple 式固定滚动叙事 + 点击直达
+     4. 四大板块卡片 × 深度交互工作台（清华式四板块平等联动）
      ========================================================= */
-  const modulesTrack = $('#modulesTrack');
-  const mItems = $$('.m-item');
-  const mSlides = $$('.m-slide');
-  const mFills = [$('#mFill0'), $('#mFill1'), $('#mFill2'), $('#mFill3')];
-  let activeModule = 0;
+  const bcards = $$('.bcard');
+  const wbTabs = $$('.wb-tab');
+  const wbPanes = $$('.wb-pane');
+  const showcase = $('#showcase');
 
-  const activateModule = (idx) => {
-    activeModule = idx;
-    mItems.forEach((el, i) => {
+  const activateWorkbench = (idx) => {
+    bcards.forEach((c, i) => c.classList.toggle('is-active', i === idx));
+    wbTabs.forEach((t, i) => {
       const on = i === idx;
-      el.classList.toggle('is-active', on);
-      el.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    mSlides.forEach((el, i) => el.classList.toggle('is-active', i === idx));
+    wbPanes.forEach((p, i) => p.classList.toggle('is-active', i === idx));
   };
 
-  const updateModulesNarrative = () => {
-    if (isExport || !modulesTrack) return;
-    const rect = modulesTrack.getBoundingClientRect();
-    const scrollable = Math.max(1, modulesTrack.offsetHeight - innerHeight + 76);
-    const raw = clamp((-rect.top + 76) / scrollable, 0, 0.9999);
-    const idx = clamp(Math.floor(raw * 4), 0, 3);
-    if (idx !== activeModule) activateModule(idx);
-    mFills.forEach((fill, i) => {
-      if (!fill) return;
-      const seg = clamp(raw * 4 - i, 0, 1);
-      fill.style.setProperty('--fill', `${(seg * 100).toFixed(1)}%`);
-    });
+  const jumpToWorkbench = (idx, scroll = true) => {
+    activateWorkbench(idx);
+    if (scroll && showcase) {
+      const y = showcase.getBoundingClientRect().top + scrollY - 72;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
   };
 
-  const scrollToModule = (idx) => {
-    if (!modulesTrack) return;
-    const top = modulesTrack.getBoundingClientRect().top + scrollY - 76;
-    const scrollable = Math.max(0, modulesTrack.offsetHeight - innerHeight + 76);
-    const dest = top + (idx + 0.12) * (scrollable / 4);
-    activateModule(idx);
-    smoothScrollTo(dest);
-  };
-
-  mItems.forEach((item) => {
-    const idx = +item.dataset.idx;
-    item.addEventListener('click', () => scrollToModule(idx));
-    item.addEventListener('keydown', (e) => {
+  bcards.forEach((card, idx) => {
+    card.addEventListener('mouseenter', () => activateWorkbench(idx));
+    card.addEventListener('click', () => jumpToWorkbench(idx, true));
+    card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        scrollToModule(idx);
+        jumpToWorkbench(idx, true);
       }
     });
   });
 
-  /* =========================================================
-     6. 照片微视差（克制 ±14px 景深） + 全局帧同步
-     ========================================================= */
-  const parallaxImgs = $$('[data-parallax]');
-  const updateParallax = () => {
-    if (isExport || reducedMotion) return;
-    parallaxImgs.forEach((img) => {
-      const parent = img.parentElement;
-      if (!parent) return;
-      const r = parent.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > innerHeight + 100) return;
-      const centerRatio = ((r.top + r.height / 2) - innerHeight / 2) / (innerHeight / 2);
-      const py = clamp(centerRatio * -14, -16, 16);
-      img.style.setProperty('--py', `${py.toFixed(1)}px`);
-    });
-  };
+  wbTabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => activateWorkbench(idx));
+    tab.addEventListener('mouseenter', () => activateWorkbench(idx));
+  });
 
+  document.addEventListener('click', (e) => {
+    const goMod = e.target.closest('[data-go-module]');
+    if (goMod && !e.target.closest('[data-open-search]')) {
+      e.preventDefault();
+      closeMega(0);
+      jumpToWorkbench(+goMod.dataset.goModule, true);
+    }
+  });
+
+  /* 工作台侧栏胶囊按钮通用切换 */
+  $$('.wb-pane').forEach((pane) => {
+    const btns = $$('.roles button', pane);
+    btns.forEach((b) => b.addEventListener('click', () => {
+      btns.forEach((x) => x.classList.toggle('on', x === b));
+    }));
+  });
+
+  /* =========================================================
+     5. 滚动进度与入场动画
+     ========================================================= */
   let scrollTicking = false;
   const onScrollFrame = () => {
     if (scrollTicking) return;
     scrollTicking = true;
     requestAnimationFrame(() => {
-      nav.classList.toggle('is-scrolled', scrollY > 10);
+      const maxS = Math.max(1, document.documentElement.scrollHeight - innerHeight);
       if (progressBar && !isExport) {
-        const sp = maxScroll() > 0 ? clamp(scrollY / maxScroll(), 0, 1) : 0;
-        progressBar.style.setProperty('--sp', sp.toFixed(4));
+        progressBar.style.setProperty('--sp', clamp(scrollY / maxS, 0, 1).toFixed(4));
       }
-      updateHeroProgress();
       updateStatementLight();
-      updateModulesNarrative();
-      updateParallax();
       scrollTicking = false;
     });
   };
@@ -293,31 +210,6 @@
   addEventListener('resize', onScrollFrame);
   onScrollFrame();
 
-  /* 锚点与板块直达平滑跳转 */
-  document.addEventListener('click', (e) => {
-    const goMod = e.target.closest('[data-go-module]');
-    if (goMod && !e.target.closest('[data-open-search]')) {
-      e.preventDefault();
-      closeMega(0);
-      scrollToModule(+goMod.dataset.goModule);
-      return;
-    }
-    const anchor = e.target.closest('a[href^="#"]');
-    if (!anchor || anchor.hasAttribute('data-open-login') || anchor.hasAttribute('data-open-search')) return;
-    const id = anchor.getAttribute('href');
-    if (!id || id === '#') return;
-    const target = $(id);
-    if (target) {
-      e.preventDefault();
-      closeMega(0);
-      const y = id === '#top' ? 0 : target.getBoundingClientRect().top + scrollY - 56;
-      smoothScrollTo(y);
-    }
-  });
-
-  /* =========================================================
-     7. 入场动画与统计数字
-     ========================================================= */
   const revealIO = new IntersectionObserver((es) => {
     es.forEach((e) => {
       if (e.isIntersecting) {
@@ -325,7 +217,7 @@
         revealIO.unobserve(e.target);
       }
     });
-  }, { threshold: 0.14, rootMargin: '0px 0px -50px 0px' });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   $$('[data-reveal]').forEach((el) => revealIO.observe(el));
 
   const fmt = (n) => n.toLocaleString('en-US');
@@ -334,7 +226,7 @@
       if (!e.isIntersecting) return;
       countIO.unobserve(e.target);
       if (isExport || reducedMotion) return;
-      const el = e.target, to = +el.dataset.count, t0 = performance.now(), dur = 1500;
+      const el = e.target, to = +el.dataset.count, t0 = performance.now(), dur = 1400;
       const tick = (t) => {
         const k = Math.min(1, (t - t0) / dur);
         const ease = 1 - Math.pow(1 - k, 4);
@@ -343,11 +235,11 @@
       };
       requestAnimationFrame(tick);
     });
-  }, { threshold: 0.55 });
+  }, { threshold: 0.5 });
   $$('[data-count]').forEach((el) => countIO.observe(el));
 
   /* =========================================================
-     8. 智慧模拟法庭：阶段推进 + 角色实时评分联动
+     6. 智慧模拟法庭：阶段推进 + 角色实时评分联动
      ========================================================= */
   const courtScript = [
     [['书记员', '请全体起立，审判长、审判员入庭。'], ['审判长 · AI', '现在开庭。核对当事人及诉讼代理人身份，宣布法庭纪律。']],
@@ -367,7 +259,6 @@
   const courtScore = $('#courtScore');
   const courtBars = $$('#courtBars .bar i');
   $$('#roles button').forEach((btn) => btn.addEventListener('click', () => {
-    $$('#roles button').forEach((x) => x.classList.toggle('on', x === btn));
     if (courtScore && btn.dataset.score) courtScore.textContent = btn.dataset.score;
     const vals = [btn.dataset.b1, btn.dataset.b2, btn.dataset.b3];
     courtBars.forEach((bar, idx) => {
@@ -376,7 +267,7 @@
   }));
 
   /* =========================================================
-     9. 平台动态与通知分类筛选
+     7. 平台动态与通知分类筛选
      ========================================================= */
   const noticeTabs = $$('#noticeTabs button');
   const notices = $$('#noticeList .notice');
@@ -388,34 +279,82 @@
       item.classList.toggle('is-dim', !match);
     });
   }));
-  notices.forEach((n) => n.addEventListener('click', () => openModal(loginModal)));
 
   /* =========================================================
-     10. 校园画廊拖动 + 建筑志全屏灯箱
+     8. 校园画廊：自动平滑循环播放 + 鼠标放上即停 + 建筑志灯箱
      ========================================================= */
-  const gallery = $('#gallery');
-  const shots = $$('.shot', gallery);
-  const stepWidth = () => (gallery.querySelector('.shot')?.offsetWidth || 620) + 20;
-  $('#gNext')?.addEventListener('click', () => gallery.scrollBy({ left: stepWidth(), behavior: 'smooth' }));
-  $('#gPrev')?.addEventListener('click', () => gallery.scrollBy({ left: -stepWidth(), behavior: 'smooth' }));
+  const galleryWrap = $('#galleryWrap');
+  const galleryTrack = $('#galleryTrack');
+  const galleryDot = $('#galleryDot');
+  const baseShots = galleryTrack ? $$('.shot', galleryTrack) : [];
 
-  let gDown = false, gSx = 0, gSl = 0, gMoved = false;
-  gallery?.addEventListener('pointerdown', (e) => {
-    gDown = true; gMoved = false; gSx = e.clientX; gSl = gallery.scrollLeft;
-    gallery.classList.add('dragging');
-  });
-  addEventListener('pointerup', () => {
-    gDown = false;
-    gallery?.classList.remove('dragging');
-  });
-  gallery?.addEventListener('pointermove', (e) => {
-    if (!gDown) return;
-    const dx = e.clientX - gSx;
-    if (Math.abs(dx) > 6) gMoved = true;
-    gallery.scrollLeft = gSl - dx;
-  });
+  // 复制一组卡片以实现无缝循环滚动（导出静态图时不复制）
+  if (!isExport && galleryTrack && baseShots.length) {
+    baseShots.forEach((node) => {
+      const clone = node.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      clone.tabIndex = -1;
+      galleryTrack.appendChild(clone);
+    });
+  }
 
-  /* 灯箱控制 */
+  let marqueeX = 0;
+  let marqueeTargetOffset = 0;
+  let marqueePaused = false;
+  let marqueeSpeed = 1; // 1 = 正常播放, 0 = 暂停
+  let lastMarqueeT = performance.now();
+
+  const getLoopWidth = () => {
+    if (!galleryTrack || !baseShots.length) return 3000;
+    // 前 6 张卡片及其间距的总宽度
+    let w = 0;
+    for (let i = 0; i < baseShots.length; i++) {
+      w += baseShots[i].offsetWidth + 20;
+    }
+    return w;
+  };
+
+  const setGalleryPause = (pause) => {
+    marqueePaused = pause;
+    galleryDot?.classList.toggle('is-paused', pause);
+  };
+
+  galleryWrap?.addEventListener('mouseenter', () => setGalleryPause(true));
+  galleryWrap?.addEventListener('mouseleave', () => setGalleryPause(false));
+  galleryWrap?.addEventListener('focusin', () => setGalleryPause(true));
+  galleryWrap?.addEventListener('focusout', () => setGalleryPause(false));
+
+  $('#gNext')?.addEventListener('click', () => { marqueeTargetOffset += 500; });
+  $('#gPrev')?.addEventListener('click', () => { marqueeTargetOffset -= 500; });
+
+  if (!isExport && !reducedMotion && galleryTrack) {
+    const tickMarquee = (now) => {
+      const dt = Math.min(0.05, (now - lastMarqueeT) / 1000) || 0.016;
+      lastMarqueeT = now;
+
+      // 鼠标移入时柔和减速至 0，移出时柔和恢复
+      const targetSpeed = marqueePaused ? 0 : 1;
+      marqueeSpeed += (targetSpeed - marqueeSpeed) * Math.min(1, dt * 10);
+
+      // 左右按钮点击的平滑位移叠加
+      let stepDelta = 0;
+      if (Math.abs(marqueeTargetOffset) > 0.5) {
+        stepDelta = marqueeTargetOffset * Math.min(1, dt * 9);
+        marqueeTargetOffset -= stepDelta;
+      }
+
+      const loopW = getLoopWidth();
+      marqueeX += (44 * marqueeSpeed * dt) + stepDelta;
+      if (marqueeX >= loopW) marqueeX -= loopW;
+      if (marqueeX < 0) marqueeX += loopW;
+
+      galleryTrack.style.transform = `translate3d(${-marqueeX.toFixed(2)}px, 0, 0)`;
+      requestAnimationFrame(tickMarquee);
+    };
+    requestAnimationFrame(tickMarquee);
+  }
+
+  /* 灯箱与弹窗控制 */
   const loginModal = $('#loginModal');
   const searchModal = $('#searchModal');
   const lightboxModal = $('#lightboxModal');
@@ -438,9 +377,11 @@
     document.body.classList.remove('modal-lock');
   };
 
+  notices.forEach((n) => n.addEventListener('click', () => openModal(loginModal)));
+
   const renderLightbox = (idx) => {
-    lbIdx = (idx + shots.length) % shots.length;
-    const shot = shots[lbIdx];
+    lbIdx = (idx + baseShots.length) % baseShots.length;
+    const shot = baseShots[lbIdx];
     if (!shot) return;
     const img = $('img', shot);
     const title = $('figcaption b', shot)?.textContent || '';
@@ -451,31 +392,23 @@
       lbImg.src = img.src;
       lbImg.alt = img.alt;
       lbImg.style.opacity = '1';
-    }, 100);
+    }, 90);
     $('#lbTitle').textContent = title;
     $('#lbSub').textContent = sub;
     $('#lbStory').textContent = shot.dataset.story || '';
   };
 
-  shots.forEach((shot, i) => {
-    shot.addEventListener('click', () => {
-      if (gMoved) return;
-      renderLightbox(i);
-      openModal(lightboxModal);
-    });
-    shot.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        renderLightbox(i);
-        openModal(lightboxModal);
-      }
-    });
+  galleryTrack?.addEventListener('click', (e) => {
+    const shot = e.target.closest('.shot');
+    if (!shot) return;
+    renderLightbox(+(shot.dataset.idx || 0));
+    openModal(lightboxModal);
   });
   $('#lbPrev')?.addEventListener('click', () => renderLightbox(lbIdx - 1));
   $('#lbNext')?.addEventListener('click', () => renderLightbox(lbIdx + 1));
 
   /* =========================================================
-     11. 登录卡片与登录弹窗（多实例复用 + 矢量二维码）
+     9. 登录卡片与登录弹窗（多实例复用 + 矢量二维码）
      ========================================================= */
   $$('[data-auth-widget]').forEach((widget) => {
     const seg = $('.segment', widget);
@@ -531,7 +464,7 @@
   });
 
   /* =========================================================
-     12. Spotlight 全局检索（Ctrl+K / ⌘+K）
+     10. Spotlight 全局检索（Ctrl+K / ⌘+K）
      ========================================================= */
   const catalog = [
     { cat: '学习资源', title: '《中华人民共和国民法典》合同编通则司法解释与关联判例', sub: '法规与指导案例库', mod: 0 },
@@ -543,8 +476,8 @@
     { cat: '微专业', title: '「数据法学与人工智能治理」跨学科微专业', sub: '15 学分 · 电子微证书', mod: 2 },
     { cat: '微专业', title: '「涉外法治与国际商事仲裁」拔尖微专业', sub: '模块化修读', mod: 2 },
     { cat: '微专业', title: '「知识产权与科技金融合规」微专业培养方案', sub: '产教融合', mod: 2 },
-    { cat: '模拟实训', title: '智慧模拟法庭 · 民事数据许可合同纠纷庭审对抗', sub: '多角色 AI 实时评议', target: '#simulation' },
-    { cat: '模拟实训', title: '物证技术与犯罪现场勘查国家级虚拟仿真实验', sub: '沉浸式实训舱', target: '#simulation' },
+    { cat: '模拟实训', title: '智慧模拟法庭 · 民事数据许可合同纠纷庭审对抗', sub: '多角色 AI 实时评议', mod: 3 },
+    { cat: '模拟实训', title: '物证技术与犯罪现场勘查国家级虚拟仿真实验', sub: '沉浸式实训舱', mod: 3 },
   ];
 
   const searchInput = $('#searchInput');
@@ -561,7 +494,7 @@
       return;
     }
     searchResults.innerHTML = list.map((item, idx) => `
-      <li class="sp-item" data-ridx="${idx}" data-mod="${item.mod ?? ''}" data-target="${item.target ?? ''}">
+      <li class="sp-item" data-ridx="${idx}" data-mod="${item.mod}">
         <span class="sp-item__cat">${item.cat}</span>
         <span class="sp-item__title">${item.title}</span>
         <span class="sp-item__sub">${item.sub} ›</span>
@@ -593,17 +526,11 @@
   }));
   searchResults?.addEventListener('click', (e) => {
     const row = e.target.closest('.sp-item');
-    if (!row) return;
+    if (!row || row.dataset.mod === undefined) return;
     closeAllModals();
-    if (row.dataset.target) {
-      const el = $(row.dataset.target);
-      if (el) smoothScrollTo(el.getBoundingClientRect().top + scrollY - 56);
-    } else if (row.dataset.mod !== '') {
-      scrollToModule(+row.dataset.mod);
-    }
+    jumpToWorkbench(+row.dataset.mod, true);
   });
 
-  /* 全局键盘快捷键：Ctrl/Cmd+K 打开检索，Esc 关闭面板，左右键切灯箱 */
   addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
