@@ -240,150 +240,117 @@
 </section>
 
 <!-- =========================================================
-     独立板块 02：四大板块（严格参考图一北大官网四张竖卡 + 下方三一体理念）
+     独立板块 02：四大板块（严格还原北大官网「专题·网站」细长雅致竖卷 + 悬停方现详情）
      ========================================================= -->
 <section class="screen pku-modules" id="sec-modules" data-screen-idx="1">
-  <!-- 适度古典法律柱式竖条纹背景 -->
-  <div class="stripe-bg" aria-hidden="true"></div>
-
   <div class="container pku-modules__inner">
-    <!-- 顶部横线从左到右依次展开的板块导引条 -->
-    <div class="pku-topbar">
-      <div class="pku-topbar__head">
-        <span class="eyebrow">Core Architecture · 未来学习中心</span>
-        <span class="pku-topbar__hint">悬停或点击任一竖幅画卷展开详情，点击可直达对应交互工作台</span>
-      </div>
-      <div class="pku-topline"><i id="pkuLineFill"></i></div>
-    </div>
-
     <div class="pku-stage">
-      <!-- 左侧：北大式竖排大字标题 + 圆形朱印图标 -->
+      <!-- 左侧：北大式纯白留白竖排标题 + 虚线双环箭头 + 查看更多 -->
       <div class="pku-side">
         <h2 class="pku-side__title">四大<span>·</span>板块</h2>
         <button class="pku-side__btn" type="button" data-goto-screen="2" aria-label="前往深度交互工作台">
           <span class="pku-side__ring"><i>›</i></span>
-          <span class="pku-side__more">深度预览</span>
+          <span class="pku-side__more">查看更多</span>
         </button>
       </div>
 
-      <!-- 右侧：北大式四张高竖幅卡片并排（融入纯正华政红、古典金、法典天平暗纹与校园美图） -->
+      <!-- 右侧：四张细长高挑竖幅画卷（默认简洁雅致，鼠标滑到上面才浮现详情） -->
       <div class="pku-cards" id="pkuCards">
-        <!-- 竖卡 01：纯正华政红 + 古典法典天平金线 -->
-        <article class="pcard pcard--crimson is-active" data-card="0" tabindex="0">
-          <img class="pcard__bg" src="assets/photos/corridor.jpg" alt="长宁校区红砖回廊" />
-          <div class="pcard__tint"></div>
-          <!-- 古典法典与天平线条暗纹 -->
-          <svg class="pcard__pattern" viewBox="0 0 200 320" aria-hidden="true">
-            <circle cx="150" cy="70" r="52"/><circle cx="150" cy="70" r="38" stroke-dasharray="3 4"/>
-            <path d="M150 22v96M112 52h76M40 260h120M30 280h140M55 240h90"/>
+        <!-- 竖卷 01：明快朱砂红 + 暖金飞檐（对应北大卡一） -->
+        <article class="pcard pcard--vermilion" data-card="0" tabindex="0">
+          <div class="pcard__canvas"></div>
+          <img class="pcard__art pcard__art--bottom" src="assets/photos/taofen_courtyard.jpg" alt="韬奋楼" />
+          <svg class="pcard__crest" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="26" stroke-dasharray="2 3"/>
+            <path d="M32 12v40M16 24h32M20 24l-6 14h12zM44 24l-6 14h12z"/>
           </svg>
-          <span class="pcard__emblem">壹</span>
-          <div class="pcard__vert">
-            <h3>学习资源</h3>
-            <p class="pcard__vsub">国家法规库 · 指导案例库</p>
-            <p class="pcard__vsub">核心法学文献 · 智能联查</p>
+          <div class="pcard__vtext">
+            <p class="pcard__vline">权威法律法规与最高法指导案例库</p>
+            <p class="pcard__vline">中外核心法学文献一站式语义联查</p>
           </div>
-          <div class="pcard__drawer">
-            <span class="pcard__num">01 · LEARNING RESOURCES</span>
-            <p>汇聚 12,000+ 法律法规、最高法指导性案例与中外核心期刊，支持法条沿革对比与语义级关联检索。</p>
-            <div class="pcard__pills"><span>法规库</span><span>案例库</span><span>文献库</span><span>语义检索</span></div>
-            <a class="pcard__go" href="#sec-workbench" data-go-module="0">打开资源工作台 ›</a>
+          <div class="pcard__vcalligraphy">
+            <span>学习资源</span>
+            <span>博览法典</span>
           </div>
           <span class="pcard__more">查看更多</span>
+
+          <!-- 仅鼠标滑上时浮现的优雅内容层 -->
+          <div class="pcard__hover">
+            <span class="pcard__hnum">01 · LEARNING RESOURCES</span>
+            <h4>学习资源</h4>
+            <p>汇聚 12,000+ 法律法规、指导性案例与核心法学文献，支持法条沿革比对与 AI 语义关联检索。</p>
+            <div class="pcard__hpills"><span>国家法规库</span><span>指导案例</span><span>核心期刊</span><span>语义联查</span></div>
+            <a class="pcard__hlink" href="#sec-workbench" data-go-module="0">进入资源工作台 ›</a>
+          </div>
         </article>
 
-        <!-- 竖卡 02：深绛朱红 + 明珠楼书香光影 -->
-        <article class="pcard pcard--burgundy" data-card="1" tabindex="0">
-          <img class="pcard__bg" src="assets/photos/sj_night_library.jpg" alt="松江校区明珠楼亮灯" />
-          <div class="pcard__tint"></div>
-          <svg class="pcard__pattern" viewBox="0 0 200 320" aria-hidden="true">
-            <circle cx="55" cy="95" r="24"/><circle cx="145" cy="75" r="18"/><circle cx="115" cy="165" r="22"/>
-            <path d="M76 86l52-8M68 112l34 38M138 92l-16 52"/>
+        <!-- 竖卷 02：丝绸绯红 + 鎏金法柱（对应北大卡二） -->
+        <article class="pcard pcard--ruby" data-card="1" tabindex="0">
+          <div class="pcard__canvas"></div>
+          <img class="pcard__art pcard__art--statue" src="assets/photos/jurist_statue.jpg" alt="法学雕塑与金秋银杏" />
+          <svg class="pcard__crest" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="24"/>
+            <circle cx="22" cy="26" r="4"/><circle cx="42" cy="22" r="4"/><circle cx="34" cy="42" r="4"/>
+            <path d="M26 26l12-3M24 30l8 9M40 26l-4 12"/>
           </svg>
-          <span class="pcard__emblem">贰</span>
-          <div class="pcard__vert">
-            <h3>数智课程</h3>
-            <p class="pcard__vsub">国家一流课程 · 知识图谱</p>
-            <p class="pcard__vsub">AI 獬豸学伴 · 学情诊断</p>
+          <div class="pcard__vtext">
+            <p class="pcard__vline">国家级一流课程与学科知识图谱导学</p>
           </div>
-          <div class="pcard__drawer">
-            <span class="pcard__num">02 · DIGITAL COURSES</span>
-            <p>860 门本研精品课程融合学科知识图谱，AI 獬豸学伴 24 小时启发式答疑与个性化路径导学。</p>
-            <div class="pcard__pills"><span>一流精品课</span><span>知识图谱</span><span>AI 学伴</span><span>学情分析</span></div>
-            <a class="pcard__go" href="#sec-workbench" data-go-module="1">打开课程工作台 ›</a>
+          <div class="pcard__vcalligraphy">
+            <span>数智课程</span>
           </div>
           <span class="pcard__more">查看更多</span>
+
+          <div class="pcard__hover">
+            <span class="pcard__hnum">02 · DIGITAL COURSES</span>
+            <h4>数智课程</h4>
+            <p>860 门本研精品课程融合可视化学科知识图谱，AI 獬豸学伴 24 小时伴随式启发答疑。</p>
+            <div class="pcard__hpills"><span>一流精品课</span><span>知识图谱</span><span>AI 獬豸学伴</span><span>学情诊断</span></div>
+            <a class="pcard__hlink" href="#sec-workbench" data-go-module="1">进入课程工作台 ›</a>
+          </div>
         </article>
 
-        <!-- 竖卡 03：北大展览网式古典鎏金宣纸调 + 金秋银杏老建筑 -->
-        <article class="pcard pcard--gold" data-card="2" tabindex="0">
-          <img class="pcard__bg" src="assets/photos/cn_ginkgo_arch.jpg" alt="长宁校区金秋银杏与老建筑" />
-          <div class="pcard__tint"></div>
-          <svg class="pcard__pattern" viewBox="0 0 200 320" aria-hidden="true">
-            <rect x="24" y="24" width="152" height="272" rx="4" stroke-dasharray="6 4"/>
-            <circle cx="100" cy="110" r="46"/><path d="M65 210h70M80 230h40"/>
-          </svg>
-          <span class="pcard__emblem">叁</span>
-          <div class="pcard__vert">
-            <h3>微专业</h3>
-            <p class="pcard__vsub">数据法学 · 涉外法治仲裁</p>
-            <p class="pcard__vsub">科技金融合规 · 微证书</p>
+        <!-- 竖卷 03：米金宣纸 + 校徽印章水印 + 古建线稿（对应北大卡三「北京大学展览网」） -->
+        <article class="pcard pcard--parchment" data-card="2" tabindex="0">
+          <div class="pcard__canvas"></div>
+          <div class="pcard__topband"><span>ECUPL · MICRO-MAJORS</span></div>
+          <img class="pcard__seal-watermark" src="assets/emblem.svg" alt="" aria-hidden="true" />
+          <img class="pcard__art pcard__art--arch" src="assets/photos/gezhi.jpg" alt="长宁校区格致楼" />
+          <div class="pcard__vtext">
+            <p class="pcard__vline">数据法学与涉外法治微专业</p>
           </div>
-          <div class="pcard__drawer">
-            <span class="pcard__num">03 · MICRO-MAJORS</span>
-            <p>面向国家战略开设 24 个跨学科微专业方向，12–15 学分模块化修读，颁发电子签章微专业证书。</p>
-            <div class="pcard__pills"><span>数据法学</span><span>涉外法治</span><span>知识产权</span><span>电子微证书</span></div>
-            <a class="pcard__go" href="#sec-workbench" data-go-module="2">打开微专业工作台 ›</a>
+          <div class="pcard__hollow">
+            <span>微专</span>
+            <span>业</span>
           </div>
           <span class="pcard__more">查看更多</span>
+
+          <div class="pcard__hover">
+            <span class="pcard__hnum">03 · MICRO-MAJORS</span>
+            <h4>微专业</h4>
+            <p>面向国家战略开设 24 个跨学科微专业方向，12–15 学分模块化修读，颁发电子签章微证书。</p>
+            <div class="pcard__hpills"><span>数据法学</span><span>涉外法治</span><span>知识产权</span><span>电子微证书</span></div>
+            <a class="pcard__hlink" href="#sec-workbench" data-go-module="2">进入微专业工作台 ›</a>
+          </div>
         </article>
 
-        <!-- 竖卡 04：北大博雅塔式黛青灰蓝调 + 崇法楼神兽獬豸 -->
-        <article class="pcard pcard--slate" data-card="3" tabindex="0">
-          <img class="pcard__bg" src="assets/photos/chongfa.jpg" alt="松江校区崇法楼与獬豸" />
-          <div class="pcard__tint"></div>
-          <svg class="pcard__pattern" viewBox="0 0 200 320" aria-hidden="true">
-            <path d="M100 36v190M60 226h80M46 72h108M60 72l-22 48h44zM140 72l-22 48h44z"/>
-          </svg>
-          <span class="pcard__emblem">肆</span>
-          <div class="pcard__vert">
-            <h3>模拟实训</h3>
-            <p class="pcard__vsub">智慧模拟法庭 · 虚拟仿真</p>
-            <p class="pcard__vsub">AI 案例推演 · 量分评议</p>
-          </div>
-          <div class="pcard__drawer">
-            <span class="pcard__num">04 · SIMULATION TRAINING</span>
-            <p>36 个虚拟仿真与智慧模拟法庭场景，多智能体实时庭审对抗，锤炼真实司法实务能力。</p>
-            <div class="pcard__pills"><span>模拟法庭</span><span>虚拟仿真</span><span>案例推演</span><span>智能评议</span></div>
-            <a class="pcard__go" href="#sec-workbench" data-go-module="3">打开实训工作台 ›</a>
+        <!-- 竖卷 04：烟雨博雅灰蓝 + 钟楼水岸剪影（对应北大卡四「这里视北大」） -->
+        <article class="pcard pcard--mist" data-card="3" tabindex="0">
+          <div class="pcard__canvas"></div>
+          <img class="pcard__art pcard__art--fullmist" src="assets/photos/bell_tower.jpg" alt="松江校区明珠楼钟楼" />
+          <div class="pcard__vtext">
+            <p class="pcard__vline">模拟实训 · 智慧模拟法庭</p>
           </div>
           <span class="pcard__more">查看更多</span>
-        </article>
-      </div>
-    </div>
 
-    <!-- 图三下方的「三一体」理念介绍，移至卡片下方浑然一体 -->
-    <div class="pillars pillars--cards">
-      <div class="pillar">
-        <span class="pillar__tag">01</span>
-        <div>
-          <span class="pillar__title">师生一体</span>
-          <span class="pillar__desc">同步赋能学生成才与教师发展</span>
-        </div>
-      </div>
-      <div class="pillar">
-        <span class="pillar__tag">02</span>
-        <div>
-          <span class="pillar__title">本研一体</span>
-          <span class="pillar__desc">贯通本科与研究生培养路径</span>
-        </div>
-      </div>
-      <div class="pillar">
-        <span class="pillar__tag">03</span>
-        <div>
-          <span class="pillar__title">学训一体</span>
-          <span class="pillar__desc">理论学习与实践实训无缝衔接</span>
-        </div>
+          <div class="pcard__hover">
+            <span class="pcard__hnum">04 · SIMULATION TRAINING</span>
+            <h4>模拟实训</h4>
+            <p>36 个虚拟仿真与智慧模拟法庭场景，多智能体实时庭审对抗，在真实情境中锤炼法律实务功底。</p>
+            <div class="pcard__hpills"><span>智慧模拟法庭</span><span>虚拟仿真</span><span>案例推演</span><span>量分评议</span></div>
+            <a class="pcard__hlink" href="#sec-workbench" data-go-module="3">进入实训工作台 ›</a>
+          </div>
+        </article>
       </div>
     </div>
   </div>
